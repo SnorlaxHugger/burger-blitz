@@ -1,0 +1,79 @@
+#include "cprocessing.h"
+#include "utils.h"
+#include "mainmenu.h"
+#include "game.h"
+
+CP_Font myFont;
+float textSize;
+CP_Image end = NULL;
+CP_Image background = NULL;
+CP_Image replayimage = NULL;
+CP_Image home = NULL;
+
+
+void End_Init(void)
+{
+    CP_System_SetWindowSize(1600, 900);
+    myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
+    textSize = 70.0f;
+    CP_Settings_TextSize(textSize);
+    end = CP_Image_Load("./Assets/end.png");
+    replayimage = CP_Image_Load("./Assets/replay.png");
+    background = CP_Image_Load("./Assets/background.png");
+    home = CP_Image_Load("./Assets/home.png");
+}
+
+void End_Update(void)
+{   int width = CP_System_GetWindowWidth();
+    int height = CP_System_GetWindowHeight();
+    
+    CP_Image_Draw(background, width / 2, height / 2, 1600.0f, 900.0f, 100);
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 100));
+
+
+    CP_Image_Draw(end, width / 2, 400, 1200.0f, 800.0f, 255);
+
+
+    CP_Vector mainmenu, replay;
+    mainmenu = CP_Vector_Set(900.0f, 675.0f);
+
+    CP_Settings_Fill(CP_Color_Create(253, 135, 19, 255));
+    CP_Graphics_DrawCircle(mainmenu.x, mainmenu.y, 150.0f);
+    CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+    CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
+    CP_Image_Draw(home, mainmenu.x + 30, mainmenu.y + 40, 400.0f, 300.0f, 255);
+
+    replay = CP_Vector_Set(650.0f, 675.0f);
+  
+    CP_Settings_Fill(CP_Color_Create(253, 135, 19, 255));
+    CP_Graphics_DrawCircle(replay.x, replay.y, 150.0f);
+    CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+    CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
+    CP_Image_Draw(replayimage, replay.x - 80, replay.y-60, 700.0f, 650.0f, 255);
+
+
+    float mouseX = CP_Input_GetMouseX();
+    float mouseY = CP_Input_GetMouseY();
+
+
+    if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT))
+    {
+
+        if (IsAreaClicked(mainmenu.x, mainmenu.y, 300, 200, mouseX, mouseY))
+        {
+            CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
+        }
+        else if (IsAreaClicked(replay.x, replay.y, 300, 200, mouseX, mouseY))
+        {
+            CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+        }
+    }
+    else
+    {
+    }
+}
+
+void End_Exit(void)
+{
+    CP_Image_Free(&end);
+}

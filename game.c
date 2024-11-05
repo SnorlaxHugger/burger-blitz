@@ -1,0 +1,183 @@
+#include<cprocessing.h>
+#include"mainmenu.h"
+#include"burgers.h"
+#include"exit.h"
+
+CP_Image flee, labu, cube, racoon, honey;
+CP_Vector player1, player2, hbar, mbar, hspeed;
+CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
+//blue n orange for mana n hunger
+//orange n green for edible and rotten burger
+//red n yellow for p1 n p2
+//monochrome for admin stuff
+
+float pDiameter = 140.0f, pRadius = 70.0f, pSpeed; //player
+
+void Game_Init(void)
+{
+	pSpeed = 10.0f;
+	CP_Settings_RectMode(CP_POSITION_CORNER);
+	player1.x = (float)CP_System_GetWindowWidth() / 3; //might change this to spawn charaters randomly
+	player1.y = (float)CP_System_GetWindowHeight() / 2;
+	player2.x = (float)CP_System_GetWindowWidth() * 2 / 3;
+	player2.y = (float)CP_System_GetWindowHeight() / 2;
+	hbar.x = (float)CP_System_GetWindowWidth() * 39 / 100; //p1 hunger bar
+	hbar.y = (float)CP_System_GetWindowWidth() * 39 / 100;
+	hspeed.x = 10.0f; //hungerbar decrease speed (for p1)
+	hspeed.y = 10.0f;
+	mbar.x = 0; //p1 mana bar
+	mbar.y = 0;
+
+	
+	blue = CP_Color_Create(0, 100, 255, 160);
+	BGblue = CP_Color_Create(0, 0, 100, 140);
+	orange = CP_Color_Create(255, 116, 23, 150);
+	BGorange = CP_Color_Create(139, 64, 0, 140);
+	green = CP_Color_Create(0, 300, 50, 255);
+	red = CP_Color_Create(300, 0, 20, 255);
+	yellow = CP_Color_Create(255, 237, 41, 255);
+	grey = CP_Color_Create(200, 200, 200, 255);
+	black = CP_Color_Create(0, 0, 0, 255);
+	clear = CP_Color_Create(0, 0, 0, 0);
+
+	//load the charaters
+	flee = CP_Image_Load("Assets/MrFlee.png");
+	labu = CP_Image_Load("Assets/LABUMEOW.png");
+	cube = CP_Image_Load("Assets/HungryCube.png");
+	racoon = CP_Image_Load("Assets/Racoon.png");
+	honey = CP_Image_Load("Assets/HoneyBear.png");
+
+	initBurgers();
+}
+
+
+void Game_Update(void)
+{
+	CP_Graphics_ClearBackground(grey);
+	float x = (float)CP_System_GetWindowWidth();
+	float y = (float)CP_System_GetWindowHeight();
+	//float chargeWidth = x * 6 / 50; //shit dont work
+	
+
+	//speed and time things
+	float telapsed = CP_System_GetDt();
+	hspeed.x += 5.0f * telapsed;  // increase speed as game progresses
+	hspeed.y += 5.0f * telapsed;
+	hbar.x -= hspeed.x * telapsed;
+	hbar.y -= hspeed.y * telapsed;
+
+	//burger dynamics
+	updateBurgers();
+	drawBurgers();
+
+
+	//player1 code
+	if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
+		player1.y -= pSpeed;
+	}
+	if (CP_Input_KeyDown(KEY_A) && (player1.x > pRadius)) {
+		player1.x -= pSpeed;
+	}
+	if (CP_Input_KeyDown(KEY_S) && (player1.y < y - pRadius)) {
+		player1.y += pSpeed;
+	}
+	if (CP_Input_KeyDown(KEY_D) && (player1.x < x - pRadius)) {
+		player1.x += pSpeed;
+	}
+	if (CP_Input_KeyDown(KEY_E) && mbar.x >= x * 18 / 50) {
+		mbar.x = 0;
+		//ability(character[i]);
+	}
+	CP_Settings_Stroke(red);
+	CP_Settings_Fill(clear);
+	CP_Graphics_DrawCircle(player1.x, player1.y, pDiameter);
+	CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
+
+	//player2 code
+	if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
+		player2.y -= pSpeed;
+	}
+	if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
+		player2.x -= pSpeed;
+	}
+	if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
+		player2.y += pSpeed;
+	}
+	if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
+		player2.x += pSpeed;
+	}
+	if (CP_Input_KeyDown(KEY_RIGHT_SHIFT) && mbar.y >= x * 18 / 50) {//if mana more than or equal to 1 charge
+		mbar.y = 0;
+		//ability(character[i]);
+	}
+	CP_Settings_Stroke(yellow);
+	CP_Settings_Fill(clear);
+	CP_Graphics_DrawCircle(player2.x, player2.y, pDiameter);
+	CP_Image_Draw(cube, player2.x, player2.y, 100, 100, 255);
+
+	//burger eating checking effects and stuff
+	for (int i = 0; i < MAX_BURGERS; i++) {
+		if (burgers[i].exists) {
+			if (burgerEaten(player1.x, player1.y, pRadius) == 0) {
+				if (hbar.x < x * 38 / 100) {
+					hbar.x += x / 50; // burgers[i].hunger;
+				}
+				if (mbar.x < x * 18 / 50) {
+					mbar.x += x * 2 / 50;
+				}
+			}
+			else if (burgerEaten(player1.x, player1.y, pRadius) == -1) {
+				//rotten burger wtv wtv code
+			}
+			else if (burgerEaten(player1.x, player1.y, pRadius) == 1) {
+				hspeed.x /= 2;
+			}
+
+
+			else if (burgers[i].exists && burgerEaten(player2.x, player2.y, pRadius) == 0){
+				if (hbar.y < x * 38 / 100) {
+					hbar.y += x / 50; // burgers[i].hunger;
+				}
+				if (mbar.y < x * 18 / 50) {
+					mbar.y += x * 2 / 50;
+				}
+			}
+			else if (burgerEaten(player2.x, player2.y, pRadius) == -1) {
+				//rotten burger wtv wtv code
+			}
+			else if (burgerEaten(player2.x, player2.y, pRadius) == 1) {
+				hspeed.y /= 2;
+			}
+		}
+	}
+
+	//HUNGER BAR THINGS, issue the bar can exceed the limit
+	CP_Settings_Stroke(BGorange);
+	CP_Settings_Fill(BGorange);
+	CP_Graphics_DrawRect(x * 5 / 50, y / 20, x * 39 / 100, y / 20); //P1
+	CP_Graphics_DrawRect(x * 45 / 50, y / 20, -x * 39 / 100, y / 20); //P2
+	CP_Settings_Fill(orange);//dynamic
+	CP_Graphics_DrawRect(x * 5 / 50, y / 20, hbar.x, y / 20); //P1
+	CP_Graphics_DrawRect(x * 45 / 50, y / 20, -hbar.y, y / 20); //P2
+
+	//mana bar things
+	CP_Settings_Stroke(BGblue);
+	CP_Settings_Fill(BGblue);
+	CP_Graphics_DrawRect(x * 5 / 50, y / 10, x * 18 / 50, y / 40); //P1 || 18 units for full mana bar, edit here for ability charges
+	CP_Graphics_DrawRect(x * 45 / 50, y / 10, -x * 18 / 50, y / 40); //P2
+	CP_Settings_Fill(blue);//dynamic
+	CP_Graphics_DrawRect(x * 5 / 50, y / 10, mbar.x, y / 40);
+	CP_Graphics_DrawRect(x * 45 / 50, y / 10, -mbar.y, y / 40);
+
+	if (hbar.x < 0 || hbar.y<0) {//hbar is length, when length hits 0
+		CP_Engine_SetNextGameState(End_Init, End_Update, End_Exit);
+	}
+
+	if (CP_Input_KeyDown(KEY_Q)) {
+		CP_Engine_SetNextGameState(Main_Menu_Init,Main_Menu_Update,Main_Menu_Exit);
+	}
+}
+
+void Game_Exit(void)
+{
+}
