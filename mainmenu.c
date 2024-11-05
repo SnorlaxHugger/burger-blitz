@@ -6,6 +6,7 @@
 #include "HowToPlay.h"
 #include "HowToPlayGamePlay.h"
 //hi
+//hi there
 
 CP_Font myFont;
 float textSize;
