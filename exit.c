@@ -17,6 +17,7 @@ void End_Init(void)
     myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
     textSize = 70.0f;
     CP_Settings_TextSize(textSize);
+    CP_Settings_ImageMode(CP_POSITION_CENTER);
     end = CP_Image_Load("./Assets/end.png");
     replayimage = CP_Image_Load("./Assets/replay.png");
     background = CP_Image_Load("./Assets/background.png");
@@ -24,9 +25,10 @@ void End_Init(void)
 }
 
 void End_Update(void)
-{   int width = CP_System_GetWindowWidth();
+{
+    int width = CP_System_GetWindowWidth();
     int height = CP_System_GetWindowHeight();
-    
+
     CP_Image_Draw(background, width / 2, height / 2, 1600.0f, 900.0f, 100);
     CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 100));
 
@@ -44,12 +46,12 @@ void End_Update(void)
     CP_Image_Draw(home, mainmenu.x + 30, mainmenu.y + 40, 400.0f, 300.0f, 255);
 
     replay = CP_Vector_Set(650.0f, 675.0f);
-  
+
     CP_Settings_Fill(CP_Color_Create(253, 135, 19, 255));
     CP_Graphics_DrawCircle(replay.x, replay.y, 150.0f);
     CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
     CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
-    CP_Image_Draw(replayimage, replay.x - 80, replay.y-60, 700.0f, 650.0f, 255);
+    CP_Image_Draw(replayimage, replay.x - 80, replay.y - 60, 700.0f, 650.0f, 255);
 
 
     float mouseX = CP_Input_GetMouseX();
@@ -76,4 +78,7 @@ void End_Update(void)
 void End_Exit(void)
 {
     CP_Image_Free(&end);
+    CP_Image_Free(&replayimage);
+    CP_Image_Free(&background);
+    CP_Image_Free(&home);
 }
