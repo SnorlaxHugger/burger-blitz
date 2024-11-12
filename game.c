@@ -19,6 +19,8 @@ bool player2Immobile = false; // Indicates if Player 2 is immobilized
 bool player1Immobile = false;
 float immobilizationTimer = 0.0f; // Timer for immobilization duration
 const float immobilizationDuration = 2.0f;
+int player1Score = 0;
+int player2Score = 0;
 
 void Game_Init(void)
 {
@@ -53,7 +55,6 @@ void Game_Init(void)
 	cube = CP_Image_Load("Assets/HungryCube.png");
 	racoon = CP_Image_Load("Assets/Racoon.png");
 	honey = CP_Image_Load("Assets/HoneyBear.png");
-
 
 	initBurgers();
 }
@@ -198,6 +199,7 @@ void Game_Update(void)
 				if (mbar.x < x * 18 / 50) {
 					mbar.x += x * 2 / 50;
 				}
+				player1Score++;
 			}
 			else if (burgerEaten(player1.x, player1.y, pRadius) == -1) {
 				//rotten burger wtv wtv code
@@ -214,6 +216,7 @@ void Game_Update(void)
 				if (mbar.y < x * 18 / 50) {
 					mbar.y += x * 2 / 50;
 				}
+				player2Score++;
 			}
 			else if (burgerEaten(player2.x, player2.y, pRadius) == -1) {
 				//rotten burger wtv wtv code
@@ -225,13 +228,18 @@ void Game_Update(void)
 	}
 
 	//HUNGER BAR THINGS, issue the bar can exceed the limit
+
+	CP_Vector hungerbar1, hungerbar2, hungerbarsize;
+	hungerbar1 = CP_Vector_Set(x * 5 / 50, y / 20);
+	hungerbarsize = CP_Vector_Set(x * 39 / 100, y / 20);
+	hungerbar2 = CP_Vector_Set(x * 45 / 50, y / 20);
 	CP_Settings_Stroke(BGorange);
 	CP_Settings_Fill(BGorange);
-	CP_Graphics_DrawRect(x * 5 / 50, y / 20, x * 39 / 100, y / 20); //P1
-	CP_Graphics_DrawRect(x * 45 / 50, y / 20, -x * 39 / 100, y / 20); //P2
+	CP_Graphics_DrawRect(hungerbar1.x, hungerbar1.y, hungerbarsize.x, hungerbarsize.y); //P1
+	CP_Graphics_DrawRect(hungerbar2.x, hungerbar2.y, -hungerbarsize.x, hungerbarsize.y); //P2
 	CP_Settings_Fill(orange);//dynamic
-	CP_Graphics_DrawRect(x * 5 / 50, y / 20, hbar.x, y / 20); //P1
-	CP_Graphics_DrawRect(x * 45 / 50, y / 20, -hbar.y, y / 20); //P2
+	CP_Graphics_DrawRect(hungerbar1.x, hungerbar1.y, hbar.x, hungerbarsize.y); //P1
+	CP_Graphics_DrawRect(hungerbar2.x, hungerbar2.y, -hbar.y, hungerbarsize.y); //P2
 
 	//mana bar things
 	double manabar_width = x * 18 / 50;
@@ -258,7 +266,7 @@ void Game_Update(void)
 		else {
 			CP_Settings_Fill(CP_Color_Create(69, 128, 254, 225)); // Empty section color
 		}
-		CP_Graphics_DrawRect(x * 5 / 50 + i * manaSectionWidth, y / 10, manaSectionWidth - 2, y / 40);
+		CP_Graphics_DrawRect(hungerbar1.x + i * manaSectionWidth, y / 10, manaSectionWidth - 2, y / 40);
 	}
 
 	// Draw mana bar for Player 2
@@ -269,7 +277,7 @@ void Game_Update(void)
 		else {
 			CP_Settings_Fill(CP_Color_Create(69, 128, 254, 225)); // Empty section color
 		}
-		CP_Graphics_DrawRect(x * 45 / 50 - i * manaSectionWidth, y / 10, -manaSectionWidth + 2, y / 40);
+		CP_Graphics_DrawRect(hungerbar2.x - i * manaSectionWidth, y / 10, -manaSectionWidth + 2, y / 40);
 	}
 	//game ending condition
 	if (hbar.x < 0 || hbar.y < 0) {
