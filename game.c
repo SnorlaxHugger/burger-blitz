@@ -2,6 +2,7 @@
 #include"mainmenu.h"
 #include"burgers.h"
 #include"exit.h"
+#include "utils.h"
 
 CP_Image flee, labu, cube, racoon, honey;
 CP_Vector player1, player2, hbar, mbar, hspeed;
@@ -11,6 +12,7 @@ CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
 //red n yellow for p1 n p2
 //monochrome for admin stuff
 
+//circle diameter, radius, and speed
 float pDiameter = 140.0f, pRadius = 70.0f, pSpeed; //player
 
 void Game_Init(void)
@@ -28,7 +30,7 @@ void Game_Init(void)
 	mbar.x = 0; //p1 mana bar
 	mbar.y = 0;
 
-	
+	//colours
 	blue = CP_Color_Create(0, 100, 255, 160);
 	BGblue = CP_Color_Create(0, 0, 100, 140);
 	orange = CP_Color_Create(255, 116, 23, 150);
@@ -70,7 +72,6 @@ void Game_Update(void)
 	updateBurgers();
 	drawBurgers();
 
-
 	//player1 code
 	if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
 		player1.y -= pSpeed;
@@ -86,8 +87,9 @@ void Game_Update(void)
 	}
 	if (CP_Input_KeyDown(KEY_E) && mbar.x >= x * 18 / 50) {
 		mbar.x = 0;
-		//ability(character[i]);
 	}
+
+	//circle around player 1
 	CP_Settings_Stroke(red);
 	CP_Settings_Fill(clear);
 	CP_Graphics_DrawCircle(player1.x, player1.y, pDiameter);
@@ -110,10 +112,17 @@ void Game_Update(void)
 		mbar.y = 0;
 		//ability(character[i]);
 	}
+
+	//circle around player 2
 	CP_Settings_Stroke(yellow);
 	CP_Settings_Fill(clear);
 	CP_Graphics_DrawCircle(player2.x, player2.y, pDiameter);
 	CP_Image_Draw(cube, player2.x, player2.y, 100, 100, 255);
+
+	if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+	{
+		CP_Image_Draw(cube, 500, 500, 100, 100, 255);
+	}
 
 	//burger eating checking effects and stuff
 	for (int i = 0; i < MAX_BURGERS; i++) {
