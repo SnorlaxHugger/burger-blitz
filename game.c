@@ -94,7 +94,7 @@ void Game_Update(void)
 	}
 
 	//player1 code
-	//if (!player1Immobile) {
+	if (!player1Immobile) {
 		if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
 			player1.y -= pSpeed;
 		}
@@ -111,7 +111,7 @@ void Game_Update(void)
 			mbar.x = 0;
 			//ability(character[i]);
 		}
-	//}
+	}
 
 	CP_Settings_Stroke(red);
 	CP_Settings_Fill(clear);
@@ -142,7 +142,7 @@ void Game_Update(void)
 
 
 
-	//if (!player2Immobile) {	//player2 code
+	if (!player2Immobile) {	//player2 code
 		if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
 			player2.y -= pSpeed;
 		}
@@ -159,7 +159,7 @@ void Game_Update(void)
 			mbar.y = 0;
 			//ability(character[i]);
 		}
-	//}
+	}
 	CP_Settings_Stroke(yellow);
 	CP_Settings_Fill(clear);
 	CP_Graphics_DrawCircle(player2.x, player2.y, pDiameter);
@@ -185,6 +185,7 @@ void Game_Update(void)
 			hspeed.y /= 3;
 		}
 	}
+
 
 
 
