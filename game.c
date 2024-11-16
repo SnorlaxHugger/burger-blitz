@@ -139,57 +139,57 @@ void Game_Update(void)
 	CP_Settings_Stroke(red);
 	CP_Settings_Fill(clear);
 	CP_Graphics_DrawCircle(player1.x, player1.y, pDiameter);
-	CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
 
-	//if (characterSelectedPlayer1 == 1) {
-	//	CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
-	//}
-	//else if (characterSelectedPlayer1 == 2) {
-	//	CP_Image_Draw(labu, player1.x, player1.y, 100, 100, 255);
-	//}
-	//else if (characterSelectedPlayer1 == 3) {
-	//	CP_Image_Draw(cube, player1.x, player1.y, 100, 100, 255);
-	//}
-	//else if (characterSelectedPlayer1 == 4) {
-	//	CP_Image_Draw(racoon, player1.x, player1.y, 100, 100, 255);
-	//	if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
-	//		player2Immobile = true; // Immobilize Player 2
-	//		immobilizationTimer = 0.0f;
-	//	}
-	//}
-	//else if (characterSelectedPlayer1 == 5) {
-	//	CP_Image_Draw(honey, player1.x, player1.y, 100, 100, 255);
-	//	if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
-	//		hspeed.x /= 3;
-	//	}
-	//}
+	if (characterSelectedPlayer1 == 1) {
+		CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer1 == 2) {
+		CP_Image_Draw(labu, player1.x, player1.y, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer1 == 3) {
+		CP_Image_Draw(cube, player1.x, player1.y, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer1 == 4) {
+		CP_Image_Draw(racoon, player1.x, player1.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+			player2Immobile = true; // Immobilize Player 2
+			immobilizationTimer = 0.0f;
+		}
+	}
+	else if (characterSelectedPlayer1 == 5) {
+		CP_Image_Draw(honey, player1.x, player1.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+			hspeed.x /= 3;
+		}
+	}
 
+	if (characterSelectedPlayer2 == 1) {
+		CP_Image_Draw(flee, player2.x, player2.y, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer2 == 2) {
+		CP_Image_Draw(labu, player2.x, player2.y, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer2 == 3) {
+		CP_Image_Draw(cube, player2.x, player2.y, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer2 == 4) {
+		CP_Image_Draw(racoon, player2.x, player2.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+			player1Immobile = true; // Immobilize Player 2
+			immobilizationTimer = 0.0f;
+		}
+	}
+	else if (characterSelectedPlayer2 == 5) {
+		CP_Image_Draw(honey, player2.x, player2.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+			hspeed.y /= 3;
+		}
+	}
 
-	//if (characterSelectedPlayer2 == 1) {
-	//	CP_Image_Draw(flee, player2.x, player2.y, 100, 100, 255);
-	//}
-	//else if (characterSelectedPlayer2 == 2) {
-	//	CP_Image_Draw(labu, player2.x, player2.y, 100, 100, 255);
-	//}
-	//else if (characterSelectedPlayer2 == 3) {
-	//	CP_Image_Draw(cube, player2.x, player2.y, 100, 100, 255);
-	//}
-	//else if (characterSelectedPlayer2 == 4) {
-	//	CP_Image_Draw(racoon, player2.x, player2.y, 100, 100, 255);
-	//	if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
-	//		player1Immobile = true; // Immobilize Player 2
-	//		immobilizationTimer = 0.0f;
-	//	}
-	//}
-	//else if (characterSelectedPlayer2 == 5) {
-	//	CP_Image_Draw(honey, player2.x, player2.y, 100, 100, 255);
-	//	if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
-	//		hspeed.y /= 3;
-	//	}
-	//}
-
-
-
+	//circle around player 2
+	CP_Settings_Stroke(yellow);
+	CP_Settings_Fill(clear);
+	CP_Graphics_DrawCircle(player2.x, player2.y, pDiameter);
 
 	//player2 code
 	if (!player2Immobile) {
@@ -226,12 +226,6 @@ void Game_Update(void)
 			//ability(character[i]);
 		}
 	}
-
-	//circle around player 2
-	CP_Settings_Stroke(yellow);
-	CP_Settings_Fill(clear);
-	CP_Graphics_DrawCircle(player2.x, player2.y, pDiameter);
-	CP_Image_Draw(cube, player2.x, player2.y, 100, 100, 255);
 
 	////check if its intersecting
 	//if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
