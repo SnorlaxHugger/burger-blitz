@@ -20,7 +20,7 @@ float Height = 80.0f;
 float WidthM = 400.0f;
 float xcoord;
 float ycoord;
- 
+
 CP_Font myFont;
 CP_Image WASD;
 CP_Image ARROW;
@@ -31,8 +31,8 @@ float textSize;
 
 void HowToPlay_Init(void) {
 	CP_System_SetWindowSize(1600, 900);
-	
-	
+
+
 	CP_Settings_ImageMode(CP_POSITION_CORNER);
 	CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_CLAMP);
 	myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
@@ -40,7 +40,7 @@ void HowToPlay_Init(void) {
 	ARROW = CP_Image_Load("Assets/ARROW.png");
 	EKEY = CP_Image_Load("Assets/EKEY.png");
 	RSHIFT = CP_Image_Load("Assets/SHIFT.png");
-	
+
 }
 
 void HowToPlay_Update(void) {
@@ -50,7 +50,7 @@ void HowToPlay_Update(void) {
 
 
 	CP_Settings_RectMode(CP_POSITION_CENTER);
-	
+
 	CP_Settings_NoStroke(); //remove outlines
 
 	//Design of Back and Menu buttons
@@ -86,7 +86,7 @@ void HowToPlay_Update(void) {
 	CP_Graphics_DrawLine(25.0f, 640.0f, 625.0f, 640.0f);
 	CP_Font_DrawText("Special Ability", 650.0f, 650.0f);
 	CP_Graphics_DrawLine(940.0f, 640.0f, 1575.0f, 640.0f);
-	
+
 	CP_Settings_TextSize(30.0f);
 	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255)); //set Text color
 	CP_Font_DrawText("Player 1", 175.0f, 550.0f);
@@ -169,7 +169,7 @@ void HowToPlay_Update(void) {
 
 	}
 
-	
+
 }
 
 void HowToPlay_Exit(void) {
