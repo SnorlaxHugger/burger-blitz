@@ -99,6 +99,7 @@ void Game_Update(void)
 		}
 	}
 
+	if (!player1Immobile) {
 	//player1 code
 	if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
 		player1.y -= pSpeed;
@@ -130,7 +131,87 @@ void Game_Update(void)
 	}
 	if (CP_Input_KeyDown(KEY_E) && mbar.x >= x * 18 / 50) {
 		mbar.x = 0;
+		//ability(character[i]);
 	}
+	}
+
+	//CP_Settings_Stroke(red);
+	//CP_Settings_Fill(clear);
+	//CP_Graphics_DrawCircle(player1.x, player1.y, pDiameter);
+	//if (characterSelectedPlayer1 == 1) {
+	//	CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
+	//}
+	//else if (characterSelectedPlayer1 == 2) {
+	//	CP_Image_Draw(labu, player1.x, player1.y, 100, 100, 255);
+	//}
+	//else if (characterSelectedPlayer1 == 3) {
+	//	CP_Image_Draw(cube, player1.x, player1.y, 100, 100, 255);
+	//}
+	//else if (characterSelectedPlayer1 == 4) {
+	//	CP_Image_Draw(racoon, player1.x, player1.y, 100, 100, 255);
+	//	if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+	//		player2Immobile = true; // Immobilize Player 2
+	//		immobilizationTimer = 0.0f;
+	//	}
+	//}
+	//else if (characterSelectedPlayer1 == 5) {
+	//	CP_Image_Draw(honey, player1.x, player1.y, 100, 100, 255);
+	//	if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+	//		hspeed.x /= 3;
+	//	}
+	//}
+
+
+
+
+	//if (!player2Immobile) {	//player2 code
+	//	if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
+	//		player2.y -= pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
+	//		player2.x -= pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
+	//		player2.y += pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
+	//		player2.x += pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_RIGHT_SHIFT) && mbar.y >= x * 18 / 50) {//if mana more than or equal to 1 charge
+	//		mbar.y = 0;
+	//		//ability(character[i]);
+	//	}
+	//}
+	//CP_Settings_Stroke(yellow);
+	//CP_Settings_Fill(clear);
+	//CP_Graphics_DrawCircle(player2.x, player2.y, pDiameter);
+	//if (characterSelectedPlayer2 == 1) {
+	//	CP_Image_Draw(flee, player2.x, player2.y, 100, 100, 255);
+	//}
+	//else if (characterSelectedPlayer2 == 2) {
+	//	CP_Image_Draw(labu, player2.x, player2.y, 100, 100, 255);
+	//}
+	//else if (characterSelectedPlayer2 == 3) {
+	//	CP_Image_Draw(cube, player2.x, player2.y, 100, 100, 255);
+	//}
+	//else if (characterSelectedPlayer2 == 4) {
+	//	CP_Image_Draw(racoon, player2.x, player2.y, 100, 100, 255);
+	//	if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+	//		player1Immobile = true; // Immobilize Player 2
+	//		immobilizationTimer = 0.0f;
+	//	}
+	//}
+	//else if (characterSelectedPlayer2 == 5) {
+	//	CP_Image_Draw(honey, player2.x, player2.y, 100, 100, 255);
+	//	if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+	//		hspeed.y /= 3;
+	//	}
+	//}
+
+
+
+
+
 
 	//circle around player 1
 	CP_Settings_Stroke(red);
