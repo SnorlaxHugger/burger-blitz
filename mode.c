@@ -53,8 +53,8 @@ void Mode_Update(void)
 
     // Draw text on buttons
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-    CP_Font_DrawText("Single Player", singlePlayerButtonX-buttonWidth/2 +65 , singlePlayerButtonY);
-    CP_Font_DrawText("Multiplayer", multiPlayerButtonX-buttonWidth/2 + 95 , multiPlayerButtonY);
+    CP_Font_DrawText("Single Player", singlePlayerButtonX - buttonWidth / 2 + 65, singlePlayerButtonY);
+    CP_Font_DrawText("Multiplayer", multiPlayerButtonX - buttonWidth / 2 + 95, multiPlayerButtonY);
 
     // Handle "Singeplayer" button click
     if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
