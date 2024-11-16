@@ -279,6 +279,7 @@ void Game_Update(void)
 				if (mbar.x < x * 18 / 50) {
 					mbar.x += x * 2 / 50;
 				}
+				player1Score++;
 			}
 			else if (burgerEaten(player1.x, player1.y, pRadius) == -1) {
 				//rotten burger wtv wtv code
@@ -288,13 +289,14 @@ void Game_Update(void)
 			}
 
 
-			else if (burgers[i].exists && burgerEaten(player2.x, player2.y, pRadius) == 0){
+			else if (burgers[i].exists && burgerEaten(player2.x, player2.y, pRadius) == 0) {
 				if (hbar.y < x * 38 / 100) {
 					hbar.y += x / 50; // burgers[i].hunger;
 				}
 				if (mbar.y < x * 18 / 50) {
 					mbar.y += x * 2 / 50;
 				}
+				player2Score++;
 			}
 			else if (burgerEaten(player2.x, player2.y, pRadius) == -1) {
 				//rotten burger wtv wtv code
@@ -304,6 +306,7 @@ void Game_Update(void)
 			}
 		}
 	}
+
 
 	//HUNGER BAR THINGS, issue the bar can exceed the limit
 	CP_Settings_Stroke(BGorange);
