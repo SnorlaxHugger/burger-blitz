@@ -2,9 +2,9 @@
 #include "utils.h"
 #include "mainmenu.h"
 #include "game.h"
-#include "mode.h"
 #include "HowToPlay.h"
 #include "HowToPlayGamePlay.h"
+#include "mode.h"
 
 
 CP_Font myFont;
@@ -17,6 +17,7 @@ void Main_Menu_Init(void)
     myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
     textSize = 70.0f;
     CP_Settings_TextSize(textSize);
+    CP_Settings_ImageMode(CP_POSITION_CENTER);
     mainmenu = CP_Image_Load("./Assets/logo-removebg-preview.png");
 
 }
@@ -73,16 +74,14 @@ void Main_Menu_Update(void)
         {
             CP_Engine_SetNextGameState(Mode_Init, Mode_Update, Mode_Exit);
         }
-
-        else if (IsAreaClicked(howtoplayposition.x, howtoplayposition.y, 300, 200, mouseX, mouseY))
-        {
-            CP_Engine_SetNextGameState(HowToPlayGamePlay_Init, HowToPlayGamePlay_Update, HowToPlayGamePlay_Exit);
-        }
-
         else if (IsAreaClicked(exitposition.x, exitposition.y, 300, 200, mouseX, mouseY))
         {
             // Exit the program
             CP_Engine_Terminate();
+        }
+        else if (IsAreaClicked(howtoplayposition.x, howtoplayposition.y, 300, 200, mouseX, mouseY))
+        {
+            CP_Engine_SetNextGameState(HowToPlayGamePlay_Init, HowToPlayGamePlay_Update, HowToPlayGamePlay_Exit);
         }
     }
     else
