@@ -309,29 +309,70 @@ void Game_Update(void)
 
 
 	//HUNGER BAR THINGS, issue the bar can exceed the limit
+
+	CP_Vector hungerbar1, hungerbar2, hungerbarsize;
+	hungerbar1 = CP_Vector_Set(x * 5 / 50, y / 20);
+	hungerbarsize = CP_Vector_Set(x * 39 / 100, y / 20);
+	hungerbar2 = CP_Vector_Set(x * 45 / 50, y / 20);
 	CP_Settings_Stroke(BGorange);
 	CP_Settings_Fill(BGorange);
-	CP_Graphics_DrawRect(x * 5 / 50, y / 20, x * 39 / 100, y / 20); //P1
-	CP_Graphics_DrawRect(x * 45 / 50, y / 20, -x * 39 / 100, y / 20); //P2
+	CP_Graphics_DrawRect(hungerbar1.x, hungerbar1.y, hungerbarsize.x, hungerbarsize.y); //P1
+	CP_Graphics_DrawRect(hungerbar2.x, hungerbar2.y, -hungerbarsize.x, hungerbarsize.y); //P2
 	CP_Settings_Fill(orange);//dynamic
-	CP_Graphics_DrawRect(x * 5 / 50, y / 20, hbar.x, y / 20); //P1
-	CP_Graphics_DrawRect(x * 45 / 50, y / 20, -hbar.y, y / 20); //P2
+	CP_Graphics_DrawRect(hungerbar1.x, hungerbar1.y, hbar.x, hungerbarsize.y); //P1
+	CP_Graphics_DrawRect(hungerbar2.x, hungerbar2.y, -hbar.y, hungerbarsize.y); //P2
 
 	//mana bar things
-	CP_Settings_Stroke(BGblue);
-	CP_Settings_Fill(BGblue);
-	CP_Graphics_DrawRect(x * 5 / 50, y / 10, x * 18 / 50, y / 40); //P1 || 18 units for full mana bar, edit here for ability charges
-	CP_Graphics_DrawRect(x * 45 / 50, y / 10, -x * 18 / 50, y / 40); //P2
-	CP_Settings_Fill(blue);//dynamic
-	CP_Graphics_DrawRect(x * 5 / 50, y / 10, mbar.x, y / 40);
-	CP_Graphics_DrawRect(x * 45 / 50, y / 10, -mbar.y, y / 40);
+	double manabar_width = x * 18 / 50;
+	int manaSections = 6;
+	float manaSectionWidth = manabar_width / manaSections;
+	float remainingManaWidthP1 = manaUsesP1 * manaSectionWidth / 3; // Remaining width for Player 1
+	float remainingManaWidthP2 = manaUsesP2 * manaSectionWidth / 3; // Remaining width for Player 2
 
-	if (hbar.x < 0 || hbar.y<0) {//hbar is length, when length hits 0
-		CP_Engine_SetNextGameState(End_Init, End_Update, End_Exit);
+	// Check if 'E' key is pressed for Player 1
+	if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+		manaUsesP1--; // Use up one mana section
 	}
 
-	if (CP_Input_KeyDown(KEY_Q)) {
-		CP_Engine_SetNextGameState(Main_Menu_Init,Main_Menu_Update,Main_Menu_Exit);
+	// Check if 'Right Shift' key is pressed for Player 2
+	if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+		manaUsesP2--; // Use up one mana section
+	}
+
+	CP_Settings_Fill(CP_Color_Create(69, 128, 254, 225));
+	for (int i = 0; i < manaSections; i++) {
+		if (i < manaUsesP1) {
+			CP_Settings_Fill(CP_Color_Create(11, 0, 195, 180)); // Filled section color
+		}
+		else {
+			CP_Settings_Fill(CP_Color_Create(69, 128, 254, 225)); // Empty section color
+		}
+		CP_Graphics_DrawRect(hungerbar1.x + i * manaSectionWidth, y / 10, manaSectionWidth - 2, y / 40);
+	}
+
+	// Draw mana bar for Player 2
+	for (int i = 0; i < manaSections; i++) {
+		if (i < manaUsesP2) {
+			CP_Settings_Fill(CP_Color_Create(11, 0, 195, 180)); // Filled section color
+		}
+		else {
+			CP_Settings_Fill(CP_Color_Create(69, 128, 254, 225)); // Empty section color
+		}
+		CP_Graphics_DrawRect(hungerbar2.x - i * manaSectionWidth, y / 10, -manaSectionWidth + 2, y / 40);
+	}
+	//game ending condition
+	if (hbar.x < 0 || hbar.y < 0) {
+		CP_Engine_SetNextGameState(End_Init, End_Update, End_Exit);
+		manaUsesP1 = 6; // Reset to 6 when game ends
+		manaUsesP2 = 6;
+	}
+
+	//dont touch
+	if (CP_Input_KeyDown(KEY_Q)) // allows a key to be an input 
+	{
+		CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit); //go back to main menu
+		manaUsesP1 = 6; // Reset to 6 when game ends
+		manaUsesP2 = 6;
 	}
 }
 
