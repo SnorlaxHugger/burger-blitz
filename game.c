@@ -135,9 +135,12 @@ void Game_Update(void)
 	}
 	}
 
-	//CP_Settings_Stroke(red);
-	//CP_Settings_Fill(clear);
-	//CP_Graphics_DrawCircle(player1.x, player1.y, pDiameter);
+	//circle around player 1
+	CP_Settings_Stroke(red);
+	CP_Settings_Fill(clear);
+	CP_Graphics_DrawCircle(player1.x, player1.y, pDiameter);
+	CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
+
 	//if (characterSelectedPlayer1 == 1) {
 	//	CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
 	//}
@@ -162,29 +165,6 @@ void Game_Update(void)
 	//}
 
 
-
-
-	//if (!player2Immobile) {	//player2 code
-	//	if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
-	//		player2.y -= pSpeed;
-	//	}
-	//	if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
-	//		player2.x -= pSpeed;
-	//	}
-	//	if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
-	//		player2.y += pSpeed;
-	//	}
-	//	if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
-	//		player2.x += pSpeed;
-	//	}
-	//	if (CP_Input_KeyDown(KEY_RIGHT_SHIFT) && mbar.y >= x * 18 / 50) {//if mana more than or equal to 1 charge
-	//		mbar.y = 0;
-	//		//ability(character[i]);
-	//	}
-	//}
-	//CP_Settings_Stroke(yellow);
-	//CP_Settings_Fill(clear);
-	//CP_Graphics_DrawCircle(player2.x, player2.y, pDiameter);
 	//if (characterSelectedPlayer2 == 1) {
 	//	CP_Image_Draw(flee, player2.x, player2.y, 100, 100, 255);
 	//}
@@ -211,46 +191,40 @@ void Game_Update(void)
 
 
 
-
-
-	//circle around player 1
-	CP_Settings_Stroke(red);
-	CP_Settings_Fill(clear);
-	CP_Graphics_DrawCircle(player1.x, player1.y, pDiameter);
-	CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
-
 	//player2 code
-	if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
-		player2.y -= pSpeed;
-		if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
-		{
-			player2.y += pSpeed;
-		}
-	}
-	if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
-		player2.x -= pSpeed;
-		if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
-		{
-			player2.x += pSpeed;
-		}
-	}
-	if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
-		player2.y += pSpeed;
-		if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
-		{
+	if (!player2Immobile) {
+		if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
 			player2.y -= pSpeed;
+			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			{
+				player2.y += pSpeed;
+			}
 		}
-	}
-	if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
-		player2.x += pSpeed;
-		if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
-		{
+		if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
 			player2.x -= pSpeed;
+			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			{
+				player2.x += pSpeed;
+			}
 		}
-	}
-	if (CP_Input_KeyDown(KEY_RIGHT_SHIFT) && mbar.y >= x * 18 / 50) {//if mana more than or equal to 1 charge
-		mbar.y = 0;
-		//ability(character[i]);
+		if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
+			player2.y += pSpeed;
+			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			{
+				player2.y -= pSpeed;
+			}
+		}
+		if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
+			player2.x += pSpeed;
+			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			{
+				player2.x -= pSpeed;
+			}
+		}
+		if (CP_Input_KeyDown(KEY_RIGHT_SHIFT) && mbar.y >= x * 18 / 50) {//if mana more than or equal to 1 charge
+			mbar.y = 0;
+			//ability(character[i]);
+		}
 	}
 
 	//circle around player 2
