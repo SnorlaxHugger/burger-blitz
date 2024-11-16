@@ -75,15 +75,31 @@ void Game_Update(void)
 	//player1 code
 	if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
 		player1.y -= pSpeed;
+		if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+		{
+			player1.y += pSpeed;
+		}
 	}
 	if (CP_Input_KeyDown(KEY_A) && (player1.x > pRadius)) {
 		player1.x -= pSpeed;
+		if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+		{
+			player1.x += pSpeed;
+		}
 	}
 	if (CP_Input_KeyDown(KEY_S) && (player1.y < y - pRadius)) {
 		player1.y += pSpeed;
+		if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+		{
+			player1.y -= pSpeed;
+		}
 	}
 	if (CP_Input_KeyDown(KEY_D) && (player1.x < x - pRadius)) {
 		player1.x += pSpeed;
+		if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+		{
+			player1.x -= pSpeed;
+		}
 	}
 	if (CP_Input_KeyDown(KEY_E) && mbar.x >= x * 18 / 50) {
 		mbar.x = 0;
@@ -98,15 +114,31 @@ void Game_Update(void)
 	//player2 code
 	if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
 		player2.y -= pSpeed;
+		if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+		{
+			player2.y += pSpeed;
+		}
 	}
 	if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
 		player2.x -= pSpeed;
+		if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+		{
+			player2.x += pSpeed;
+		}
 	}
 	if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
 		player2.y += pSpeed;
+		if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+		{
+			player2.y -= pSpeed;
+		}
 	}
 	if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
 		player2.x += pSpeed;
+		if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+		{
+			player2.x -= pSpeed;
+		}
 	}
 	if (CP_Input_KeyDown(KEY_RIGHT_SHIFT) && mbar.y >= x * 18 / 50) {//if mana more than or equal to 1 charge
 		mbar.y = 0;
