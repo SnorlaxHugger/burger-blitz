@@ -18,6 +18,15 @@ CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
 //circle diameter, radius, and speed
 float pDiameter = 140.0f, pRadius = 70.0f, pSpeed = 10.0f; //player
 
+int manaUsesP1 = 6;
+int manaUsesP2 = 6;
+bool player2Immobile = false; // Indicates if Player 2 is immobilized
+bool player1Immobile = false;
+float immobilizationTimer = 0.0f; // Timer for immobilization duration
+const float immobilizationDuration = 2.0f;
+int player1Score = 0;
+int player2Score = 0;
+
 void Game_Init(void)
 {
 	CP_Settings_RectMode(CP_POSITION_CORNER);
