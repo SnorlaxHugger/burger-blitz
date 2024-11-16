@@ -122,7 +122,7 @@ void Game_Update(void)
 	//check if its intersecting
 	if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
 	{
-		CP_Image_Draw(cube, 500, 500, 100, 100, 255);
+		// check player 1
 		if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
 			player1.y += pSpeed;
 		}
@@ -136,6 +136,7 @@ void Game_Update(void)
 			player1.x -= pSpeed;
 		}
 
+		//check player 2
 		if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
 			player2.y += pSpeed;
 		}
