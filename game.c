@@ -3,6 +3,9 @@
 #include"burgers.h"
 #include"exit.h"
 #include "utils.h"
+#include "characterSelect_1p.h"
+#include <stdbool.h>
+
 
 CP_Image flee, labu, cube, racoon, honey;
 CP_Vector player1, player2, hbar, mbar, hspeed;
