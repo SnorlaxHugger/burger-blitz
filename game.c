@@ -83,6 +83,22 @@ void Game_Update(void)
 	updateBurgers();
 	drawBurgers();
 
+
+	if (player2Immobile) {
+		immobilizationTimer += telapsed; // Increase the timer
+		if (immobilizationTimer >= immobilizationDuration) {
+			player2Immobile = false; // Release Player 2
+			immobilizationTimer = 0.0f; // Reset timer
+		}
+	}
+	if (player1Immobile) {
+		immobilizationTimer += telapsed; // Increase the timer
+		if (immobilizationTimer >= immobilizationDuration) {
+			player1Immobile = false; // Release Player 2
+			immobilizationTimer = 0.0f; // Reset timer
+		}
+	}
+
 	//player1 code
 	if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
 		player1.y -= pSpeed;
