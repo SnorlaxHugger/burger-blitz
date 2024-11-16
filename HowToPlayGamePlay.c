@@ -99,7 +99,7 @@ void HowToPlayGamePlay_Update(void) {
 	CP_Font_DrawTextBox("Select from a variety of characters. Each character has their own backstory. Choose wisely as each of them is equipped with a unique ability which will give u an advantage against your opponent!", 600.0f, 300.0f, 950.0f);
 	CP_Font_DrawTextBox("Fill up your hunger bar by eating burgers before it drops completely! Charge up your mana bar by eating burgers, once its fully filled, you can unleash your character's unique ability! ", 600.0f, 600.0f, 950.0f);
 	CP_Font_DrawTextBox("Eat as much burgers as you can to stay alive! keep an eye out for Golden Burgers as eating them gives you buffs, but beware of Rotten Burgers as consuming them hit you with debuffs! ", 600.0f, 775.0f, 950.0f);
-	
+
 
 	xcoord = CP_Input_GetMouseX();
 	ycoord = CP_Input_GetMouseY();
