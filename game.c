@@ -119,10 +119,40 @@ void Game_Update(void)
 	CP_Graphics_DrawCircle(player2.x, player2.y, pDiameter);
 	CP_Image_Draw(cube, player2.x, player2.y, 100, 100, 255);
 
+	//check if its intersecting
 	if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
 	{
 		CP_Image_Draw(cube, 500, 500, 100, 100, 255);
+		if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
+			player1.y += pSpeed;
+		}
+		if (CP_Input_KeyDown(KEY_A) && (player1.x > pRadius)) {
+			player1.x += pSpeed;
+		}
+		if (CP_Input_KeyDown(KEY_S) && (player1.y < y - pRadius)) {
+			player1.y -= pSpeed;
+		}
+		if (CP_Input_KeyDown(KEY_D) && (player1.x < x - pRadius)) {
+			player1.x -= pSpeed;
+		}
+
+		if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
+			player2.y += pSpeed;
+		}
+		if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
+			player2.x += pSpeed;
+		}
+		if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
+			player2.y -= pSpeed;
+		}
+		if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
+			player2.x -= pSpeed;
+		}
 	}
+
+	//ability sprites
+
+	//burger eating sprites
 
 	//burger eating checking effects and stuff
 	for (int i = 0; i < MAX_BURGERS; i++) {
