@@ -13,11 +13,10 @@ CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
 //monochrome for admin stuff
 
 //circle diameter, radius, and speed
-float pDiameter = 140.0f, pRadius = 70.0f, pSpeed; //player
+float pDiameter = 140.0f, pRadius = 70.0f, pSpeed = 10.0f; //player
 
 void Game_Init(void)
 {
-	pSpeed = 10.0f;
 	CP_Settings_RectMode(CP_POSITION_CORNER);
 	player1.x = (float)CP_System_GetWindowWidth() / 3; //might change this to spawn charaters randomly
 	player1.y = (float)CP_System_GetWindowHeight() / 2;
