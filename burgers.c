@@ -5,7 +5,7 @@
 #include "cprocessing.h"
 
 #define burgerRadius 50.0f
-burger burgers[MAX_BURGERS]; 
+burger burgers[MAX_BURGERS];
 float timeSinceSpawn[MAX_BURGERS] = { 0 };
 float decomposeTimers[MAX_BURGERS] = { 0.0f };
 float timeSinceLastGoldenSpawn = 0.0f;
