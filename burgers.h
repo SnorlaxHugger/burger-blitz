@@ -28,4 +28,26 @@ void decompose(void);
 void updateBurgers(void);
 void drawBurgers(void);
 
+
+// Burger Score Stuff
+
+enum { PlayerSize = 2};
+
+typedef struct {
+    int RegularBurgerCount;
+    int RottenBurgerCount;
+    int GoldenBurgerCount;
+    int playerTotalScore;
+} PlayerBurgerScore;
+
+extern PlayerBurgerScore Score[PlayerSize];
+
+enum BurgerTypeScore {
+    Regular_Burger = 1,
+    Rotten_Burger = 1,
+    Golden_Burger = 2
+};
+
+void resetScore(void);
+
 #endif

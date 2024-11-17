@@ -148,4 +148,11 @@ void updateBurgers(void) {
     decompose();
 }
 
-
+void resetScore(void) {
+    for (int i = 0; i < PlayerSize; i++) {
+        Score[i].RegularBurgerCount = 0; //update if there are more members
+        Score[i].RottenBurgerCount = 0;
+        Score[i].GoldenBurgerCount = 0;
+        Score[i].playerTotalScore = 0;
+    }
+}

@@ -2,6 +2,9 @@
 #include"mainmenu.h"
 #include"burgers.h"
 #include"exit.h"
+#include <stdio.h>
+
+
 
 CP_Image flee, labu, cube, racoon, honey;
 CP_Vector player1, player2, hbar, mbar, hspeed;
@@ -12,6 +15,7 @@ CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
 //monochrome for admin stuff
 
 float pDiameter = 140.0f, pRadius = 70.0f, pSpeed; //player
+PlayerBurgerScore Score[PlayerSize];
 
 void Game_Init(void)
 {
@@ -48,6 +52,8 @@ void Game_Init(void)
 	honey = CP_Image_Load("Assets/HoneyBear.png");
 
 	initBurgers();
+
+
 }
 
 
@@ -119,22 +125,37 @@ void Game_Update(void)
 	for (int i = 0; i < MAX_BURGERS; i++) {
 		if (burgers[i].exists) {
 			if (burgerEaten(player1.x, player1.y, pRadius) == 0) {
+
+				Score[0].playerTotalScore += Regular_Burger; //add score for player1
+				(Score[0].RegularBurgerCount)++; //count number of regular burger for player 1
+
 				if (hbar.x < x * 38 / 100) {
 					hbar.x += x / 50; // burgers[i].hunger;
 				}
 				if (mbar.x < x * 18 / 50) {
 					mbar.x += x * 2 / 50;
 				}
+				
 			}
 			else if (burgerEaten(player1.x, player1.y, pRadius) == -1) {
 				//rotten burger wtv wtv code
+				Score[0].playerTotalScore -= Rotten_Burger; //deduct score from player1
+				(Score[0].RottenBurgerCount)++;
+				hspeed.x *= 1.5;
 			}
 			else if (burgerEaten(player1.x, player1.y, pRadius) == 1) {
+
+				Score[0].playerTotalScore += Golden_Burger; //add bonus score for golden burger
+				(Score[0].GoldenBurgerCount)++;
 				hspeed.x /= 2;
 			}
 
 
 			else if (burgers[i].exists && burgerEaten(player2.x, player2.y, pRadius) == 0){
+
+				Score[1].playerTotalScore += Regular_Burger; //add score for player2
+				(Score[1].RegularBurgerCount)++; //count number of regular burger for player 2
+
 				if (hbar.y < x * 38 / 100) {
 					hbar.y += x / 50; // burgers[i].hunger;
 				}
@@ -144,8 +165,14 @@ void Game_Update(void)
 			}
 			else if (burgerEaten(player2.x, player2.y, pRadius) == -1) {
 				//rotten burger wtv wtv code
+				Score[1].playerTotalScore -= Rotten_Burger; //deduct score for player2
+				(Score[1].RottenBurgerCount)++;
+				hspeed.y *= 1.5;
 			}
 			else if (burgerEaten(player2.x, player2.y, pRadius) == 1) {
+
+				Score[1].playerTotalScore += Golden_Burger; //add bonus score for golden burger
+				(Score[1].GoldenBurgerCount)++;
 				hspeed.y /= 2;
 			}
 		}
@@ -176,6 +203,8 @@ void Game_Update(void)
 	if (CP_Input_KeyDown(KEY_Q)) {
 		CP_Engine_SetNextGameState(Main_Menu_Init,Main_Menu_Update,Main_Menu_Exit);
 	}
+
+	//printf("%d\n", Score[0].playerTotalScore);
 }
 
 void Game_Exit(void)

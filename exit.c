@@ -2,6 +2,7 @@
 #include "utils.h"
 #include "mainmenu.h"
 #include "game.h"
+#include "burgers.h"
 
 CP_Font myFont;
 float textSize;
@@ -76,4 +77,5 @@ void End_Update(void)
 void End_Exit(void)
 {
     CP_Image_Free(&end);
+    resetScore(); //reset scores and everything inside struct to 0 for both players
 }

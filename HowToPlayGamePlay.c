@@ -6,7 +6,6 @@
 #include "HowToPlay.h"
 #include "HowToPlayGamePlay.h"
 
-#define HoverColor CP_Settings_Fill(CP_Color_Create(255, 160, 20, 200)) //edit to change hover color of buttons
 
 float NextX = 1500.0f;
 float NextY = 60.0f;
@@ -17,14 +16,27 @@ float Widths = 250.0f;
 
 float XBack = 100.0f;
 float YBack = 60.0f;
-CP_Image CHARSELECT;
-CP_Image REGBURGER;
-CP_Image GBURGER;
-CP_Image RBURGER;
-
 
 float xcoord;
 float ycoord;
+H2PImageAssets Images;
+ColorType currentColor;
+CP_Color ColorChosen;
+
+CP_Color GetColorFromType(ColorType color) { //color picker function
+	switch (color) {
+	case COLOR_ORANGE:
+		return CP_Color_Create(255, 160, 20, 200);
+	case COLOR_WHITE:
+		return CP_Color_Create(255, 255, 255, 255);
+	case COLOR_BLUE:
+		return CP_Color_Create(0, 0, 255, 255);
+	case COLOR_BLACK:
+		return CP_Color_Create(0, 0, 0, 255);
+	}
+}
+
+
 
 void HowToPlayGamePlay_Init(void) {
 	CP_System_SetWindowSize(1600, 900);
@@ -32,10 +44,10 @@ void HowToPlayGamePlay_Init(void) {
 
 	CP_Settings_ImageMode(CP_POSITION_CORNER);
 	CP_Settings_ImageWrapMode(CP_IMAGE_WRAP_CLAMP);
-	CHARSELECT = CP_Image_Load("Assets/CHARSELECT.png");
-	REGBURGER = CP_Image_Load("Assets/REGBURGER.png");
-	GBURGER = CP_Image_Load("Assets/GBURGER.png");
-	RBURGER = CP_Image_Load("Assets/RBURGER.png");
+	Images.CHARSELECT = CP_Image_Load("Assets/CHARSELECT.png");
+	Images.REGBURGER = CP_Image_Load("Assets/REGBURGER.png");
+	Images.GBURGER = CP_Image_Load("Assets/GBURGER.png");
+	Images.RBURGER = CP_Image_Load("Assets/RBURGER.png");
 }
 
 void HowToPlayGamePlay_Update(void) {
@@ -49,7 +61,9 @@ void HowToPlayGamePlay_Update(void) {
 	CP_Settings_NoStroke(); //remove outlines
 
 	//Design Back and Next buttons
-	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
+	currentColor = COLOR_WHITE;
+	ColorChosen = GetColorFromType(currentColor);
+	CP_Settings_Fill(ColorChosen);
 	CP_Graphics_DrawTriangleAdvanced(50.0f, 20.0f, 20.0f, 80.0f, 80.0f, 80.0f, 270.0f);
 	CP_Graphics_DrawTriangleAdvanced(1550.0f, 20.0f, 1580.0f, 80.0f, 1520.0f, 80.0f, 90.0f);
 
@@ -63,22 +77,29 @@ void HowToPlayGamePlay_Update(void) {
 
 
 	//drawing images and shape
-	CP_Image_Draw(CHARSELECT, 50.0f, 100.0f, 450.0f, 450.0f, 255);
-	CP_Image_Draw(REGBURGER, 40.0f, 720.0f, 160.0f, 160.0f, 255);
-	CP_Image_Draw(GBURGER, 175.0f, 695.0f, 225.0f, 200.0f, 255);
-	CP_Image_Draw(RBURGER, 315.0f, 695.0f, 275.0f, 225.0f, 255);
+	CP_Image_Draw(Images.CHARSELECT, 50.0f, 100.0f, 450.0f, 450.0f, 255);
+	CP_Image_Draw(Images.REGBURGER, 40.0f, 720.0f, 160.0f, 160.0f, 255);
+	CP_Image_Draw(Images.GBURGER, 175.0f, 695.0f, 225.0f, 200.0f, 255);
+	CP_Image_Draw(Images.RBURGER, 315.0f, 695.0f, 275.0f, 225.0f, 255);
 
 	//rectangle for hunger bar and mana bar
-	CP_Settings_Fill(CP_Color_Create(255, 160, 20, 255));
+	currentColor = COLOR_ORANGE;
+	ColorChosen = GetColorFromType(currentColor);
+	CP_Settings_Fill(ColorChosen);
 	CP_Graphics_DrawRect(275.0f, 600.0f, 450.0f, 40.0f);
 
-	CP_Settings_Fill(CP_Color_Create(0, 0, 255, 255));
+
+	currentColor = COLOR_BLUE;
+	ColorChosen = GetColorFromType(currentColor);
+	CP_Settings_Fill(ColorChosen);
 	CP_Graphics_DrawRect(225.0f, 640.0f, 350.0f, 40.0f);
 
 
 
 	//formatting and border for "characters"
-	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255)); // set color of text
+	currentColor = COLOR_WHITE;
+	ColorChosen = GetColorFromType(currentColor);
+	CP_Settings_Fill(ColorChosen);	 // set color of text
 	CP_Settings_TextSize(50.0f); //set text size
 
 	CP_Settings_Stroke(CP_Color_Create(255, 160, 20, 200));
@@ -110,7 +131,9 @@ void HowToPlayGamePlay_Update(void) {
 	if (IsAreaClicked(XBack, YBack, Widths, HeightN, xcoord, ycoord) == 1) // if within area of back and arrow button, go back to main menu.
 	{
 		CP_Settings_TextSize(80.0f);
-		HoverColor;
+		currentColor = COLOR_ORANGE;
+		ColorChosen = GetColorFromType(currentColor);
+		CP_Settings_Fill(ColorChosen);
 		CP_Graphics_DrawTriangleAdvanced(50.0f, 20.0f, 20.0f, 80.0f, 80.0f, 80.0f, 270.0f);
 		CP_Font_DrawText("Back", 80.0f, 85.0f);
 	}
@@ -119,7 +142,9 @@ void HowToPlayGamePlay_Update(void) {
 	if (IsAreaClicked(NextX, NextY, WidthN, HeightN, xcoord, ycoord) == 1) // if within area of back and arrow button, go back to main menu.
 	{
 		CP_Settings_TextSize(80.0f);
-		HoverColor;
+		currentColor = COLOR_ORANGE;
+		ColorChosen = GetColorFromType(currentColor);
+		CP_Settings_Fill(ColorChosen);
 		CP_Graphics_DrawTriangleAdvanced(1550.0f, 20.0f, 1580.0f, 80.0f, 1520.0f, 80.0f, 90.0f);
 		CP_Font_DrawText("Next", 1375.0f, 85.0f);
 	}
@@ -128,7 +153,7 @@ void HowToPlayGamePlay_Update(void) {
 	{
 		if (IsAreaClicked(XBack, YBack, Widths, HeightN, xcoord, ycoord) == 1) // if within area of back and arrow button, go back to main menu.
 		{
-			CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255)); //reset no stroke to the next game state
+			CP_Settings_Stroke(GetColorFromType(COLOR_BLACK)); //reset no stroke to the next game state
 			CP_Settings_StrokeWeight(3.0f);
 			CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
 		}
@@ -142,8 +167,8 @@ void HowToPlayGamePlay_Update(void) {
 }
 
 void HowToPlayGamePlay_Exit(void) {
-	CP_Image_Free(&CHARSELECT);
-	CP_Image_Free(&REGBURGER);
-	CP_Image_Free(&GBURGER);
-	CP_Image_Free(&RBURGER);
+	CP_Image_Free(&Images.CHARSELECT);
+	CP_Image_Free(&Images.REGBURGER);
+	CP_Image_Free(&Images.GBURGER);
+	CP_Image_Free(&Images.RBURGER);
 }
