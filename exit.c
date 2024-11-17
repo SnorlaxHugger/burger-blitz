@@ -7,7 +7,7 @@
 
 CP_Font myFont;
 float textSize;
-CP_Image flee, labu, cube, racoon, honey;
+CP_Image flee, labu, cube, racoon, honey, chains ;
 CP_Image end, background, replayimage, home;
 
 void End_Init(void)

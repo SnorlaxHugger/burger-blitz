@@ -7,7 +7,7 @@
 #include <stdbool.h>
 
 
-CP_Image flee, labu, cube, racoon, honey;
+CP_Image flee, labu, cube, racoon, honey, chains;
 CP_Vector player1, player2, hbar, mbar, hspeed;
 CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
 //blue n orange for mana n hunger
@@ -59,6 +59,7 @@ void Game_Init(void)
 	cube = CP_Image_Load("Assets/HungryCube.png");
 	racoon = CP_Image_Load("Assets/Racoon.png");
 	honey = CP_Image_Load("Assets/HoneyBear.png");
+	chains = CP_Image_Load("Assets/chains.png");
 
 	initBurgers();
 }
@@ -191,6 +192,8 @@ void Game_Update(void)
 	CP_Settings_Fill(clear);
 	CP_Graphics_DrawCircle(player2.x, player2.y, pDiameter);
 
+
+
 	//player2 code
 	if (!player2Immobile) {
 		if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
@@ -225,6 +228,17 @@ void Game_Update(void)
 			mbar.y = 0;
 			//ability(character[i]);
 		}
+	}
+
+	if (player1Immobile)
+	{
+		CP_Image_Draw(chains, player1.x, player1.y, 100, 100, 255);
+	}
+
+
+	if (player2Immobile)
+	{
+		CP_Image_Draw(chains, player2.x, player2.y, 100, 100, 255);
 	}
 
 	////check if its intersecting
