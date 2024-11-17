@@ -7,7 +7,7 @@
 #include <stdbool.h>
 
 
-CP_Image flee, labu, cube, racoon, honey, chains,wind;
+CP_Image flee, labu, cube, racoon, honey, chains,wind,regburger;
 CP_Vector player1, player2, hbar, mbar, hspeed;
 CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
 //blue n orange for mana n hunger
@@ -65,6 +65,7 @@ void Game_Init(void)
 	honey = CP_Image_Load("Assets/HoneyBear.png");
 	chains = CP_Image_Load("Assets/chains.png");
 	wind = CP_Image_Load("Assets/wind.png");
+	regburger = CP_Image_Load("Assets/REGBURGER.png");
 
 	initBurgers();
 }
@@ -107,6 +108,8 @@ void Game_Update(void)
 
 	if (player2hunger) {
 		immobilizationTimer += telapsed; // Increase the timer
+		CP_Image_Draw(regburger, player1.x+20, player1.y+25, 25, 25, 255);
+		CP_Image_Draw(regburger, player1.x-40, player1.y+25, 25, 25, 255);
 		if (immobilizationTimer >= immobilizationDuration) {
 			player2hunger = false; // Release Player 2
 			immobilizationTimer = 0.0f; // Reset timer
@@ -115,6 +118,8 @@ void Game_Update(void)
 	}
 	if (player1hunger) {
 		immobilizationTimer += telapsed; // Increase the timer
+		CP_Image_Draw(regburger, player2.x, player2.y, 25, 25, 255);
+		CP_Image_Draw(regburger, player2.x, player2.y, 25, 25, 255);
 		if (immobilizationTimer >= immobilizationDuration) {
 			player1hunger = false; // Release Player 2
 			immobilizationTimer = 0.0f; // Reset timer
