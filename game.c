@@ -110,6 +110,7 @@ void Game_Update(void)
 		if (immobilizationTimer >= immobilizationDuration) {
 			player2hunger = false; // Release Player 2
 			immobilizationTimer = 0.0f; // Reset timer
+			hspeed.x = hspeed.y;
 		}
 	}
 	if (player1hunger) {
@@ -117,6 +118,7 @@ void Game_Update(void)
 		if (immobilizationTimer >= immobilizationDuration) {
 			player1hunger = false; // Release Player 2
 			immobilizationTimer = 0.0f; // Reset timer
+			hspeed.y = hspeed.x;
 		}
 	}
 
@@ -183,6 +185,7 @@ void Game_Update(void)
 		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
 			hspeed.x /= 3;
 			player2hunger = true;
+			immobilizationTimer = 0.0f;
 		}
 	}
 
@@ -207,6 +210,7 @@ void Game_Update(void)
 		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
 			hspeed.y /= 3;
 			player1hunger = true;
+			immobilizationTimer = 0.0f;
 		}
 	}
 
