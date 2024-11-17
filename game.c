@@ -22,6 +22,8 @@ int manaUsesP1 = 6;
 int manaUsesP2 = 6;
 bool player2Immobile = false; // Indicates if Player 2 is immobilized
 bool player1Immobile = false;
+bool player2hunger = false; // Indicates if Player 2 is immobilized
+bool player1hunger = false;
 float immobilizationTimer = 0.0f; // Timer for immobilization duration
 const float immobilizationDuration = 2.0f;
 int player1Score = 0;
@@ -40,6 +42,8 @@ void Game_Init(void)
 	hspeed.y = 10.0f;
 	mbar.x = 0; //p1 mana bar
 	mbar.y = 0;
+	player1Score = 0;
+	player2Score = 0;
 
 	//colours
 	blue = CP_Color_Create(0, 100, 255, 160);
@@ -97,6 +101,21 @@ void Game_Update(void)
 		immobilizationTimer += telapsed; // Increase the timer
 		if (immobilizationTimer >= immobilizationDuration) {
 			player1Immobile = false; // Release Player 2
+			immobilizationTimer = 0.0f; // Reset timer
+		}
+	}
+
+	if (player2hunger) {
+		immobilizationTimer += telapsed; // Increase the timer
+		if (immobilizationTimer >= immobilizationDuration) {
+			player2hunger = false; // Release Player 2
+			immobilizationTimer = 0.0f; // Reset timer
+		}
+	}
+	if (player1hunger) {
+		immobilizationTimer += telapsed; // Increase the timer
+		if (immobilizationTimer >= immobilizationDuration) {
+			player1hunger = false; // Release Player 2
 			immobilizationTimer = 0.0f; // Reset timer
 		}
 	}
@@ -163,6 +182,7 @@ void Game_Update(void)
 		CP_Image_Draw(honey, player1.x, player1.y, 100, 100, 255);
 		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
 			hspeed.x /= 3;
+			player2hunger = true;
 		}
 	}
 
@@ -186,6 +206,7 @@ void Game_Update(void)
 		CP_Image_Draw(honey, player2.x, player2.y, 100, 100, 255);
 		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
 			hspeed.y /= 3;
+			player1hunger = true;
 		}
 	}
 
