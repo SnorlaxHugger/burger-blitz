@@ -23,12 +23,27 @@ int manaUsesP1 = 6;
 int manaUsesP2 = 6;
 bool player2Immobile = false; // Indicates if Player 2 is immobilized
 bool player1Immobile = false;
+
 bool player2hunger = false; // Indicates if Player 2 is immobilized
 bool player1hunger = false;
+
+bool player1SpeedDbl = false; //for Mr Flee Ability
+bool player2SpeedDbl = false;
+
+bool player1SaboHunger = false; //for Labu Ability
+bool player2SaboHunger = false;
+
+int HungryCubeAbility = 0;
+
+float speedModTimer = 0.0f;
+float hungerSabotageTimer = 0.0f;
 float immobilizationTimer = 0.0f; // Timer for immobilization duration
 const float immobilizationDuration = 2.0f;
+const float abilityDuration = 5.0f;
 int player1Score = 0;
 int player2Score = 0;
+float player1Speed;
+float player2Speed;
 
 void Game_Init(void)
 {
@@ -134,34 +149,73 @@ void Game_Update(void)
 		}
 	}
 
+	if (player1SpeedDbl) { //Mr Flee Ability
+		speedModTimer += telapsed;
+		if (speedModTimer >= abilityDuration) {
+			player1Speed = false;
+			speedModTimer = 0.0f;
+			player1Speed = pSpeed;
+		}
+	}
+
+	if (player2SpeedDbl) { //Mr Flee Ability
+		speedModTimer += telapsed;
+		if (speedModTimer >= abilityDuration) {
+			player2Speed = false;
+			speedModTimer = 0.0f;
+			player2Speed = pSpeed;
+		}
+	}
+
+	if (player1SaboHunger) { //Labu Ability
+		hungerSabotageTimer += telapsed;
+		if (hungerSabotageTimer >= abilityDuration) {
+			player1hunger = false;
+			hungerSabotageTimer = 0.0f;
+			hspeed.y = hspeed.x;
+		}
+	}
+
+	if (player2SaboHunger) { //Labu Ability
+		hungerSabotageTimer += telapsed;
+		if (hungerSabotageTimer >= abilityDuration) {
+			player2hunger = false;
+			hungerSabotageTimer = 0.0f;
+			hspeed.x = hspeed.y;
+		}
+	}
+
+
+
+
 	if (!player1Immobile) {
 		//player1 code
 		if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
-			player1.y -= pSpeed;
+			player1.y -= player1Speed;
 			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
 			{
-				player1.y += pSpeed;
+				player1.y += player1Speed;
 			}
 		}
 		if (CP_Input_KeyDown(KEY_A) && (player1.x > pRadius)) {
-			player1.x -= pSpeed;
+			player1.x -= player1Speed;
 			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
 			{
-				player1.x += pSpeed;
+				player1.x += player1Speed;
 			}
 		}
 		if (CP_Input_KeyDown(KEY_S) && (player1.y < y - pRadius)) {
-			player1.y += pSpeed;
+			player1.y += player1Speed;
 			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
 			{
-				player1.y -= pSpeed;
+				player1.y -= player1Speed;
 			}
 		}
 		if (CP_Input_KeyDown(KEY_D) && (player1.x < x - pRadius)) {
-			player1.x += pSpeed;
+			player1.x += player1Speed;
 			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
 			{
-				player1.x -= pSpeed;
+				player1.x -= player1Speed;
 			}
 		}
 		if (CP_Input_KeyDown(KEY_E) && mbar.x >= x * 18 / 50) {
@@ -177,13 +231,28 @@ void Game_Update(void)
 
 	if (characterSelectedPlayer1 == 1) {
 		CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+			player1Speed = pSpeed * 2.0;
+			player1SpeedDbl = true;
+			speedModTimer = 0.0f;
+		}
 
 	}
 	else if (characterSelectedPlayer1 == 2) {
 		CP_Image_Draw(labu, player1.x, player1.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+			hspeed.y *= 2;
+			player1SaboHunger = true;
+			hungerSabotageTimer = 0.0f;
+		}
 	}
 	else if (characterSelectedPlayer1 == 3) {
 		CP_Image_Draw(cube, player1.x, player1.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+			HungryCubeAbility = 1;  // Activate the ability
+			spawnBurgersAroundCube(player1.x, player1.y, HungryCubeAbility);  // Spawn 6 burgers around the cube
+			HungryCubeAbility = 0;
+		}
 	}
 	else if (characterSelectedPlayer1 == 4) {
 		CP_Image_Draw(racoon, player1.x, player1.y, 100, 100, 255);
@@ -203,12 +272,27 @@ void Game_Update(void)
 
 	if (characterSelectedPlayer2 == 1) {
 		CP_Image_Draw(flee, player2.x, player2.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+			player2Speed = pSpeed * 2.0;
+			player2SpeedDbl = true;
+			speedModTimer = 0.0f;
+		}
 	}
 	else if (characterSelectedPlayer2 == 2) {
 		CP_Image_Draw(labu, player2.x, player2.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+			hspeed.x *= 2;
+			player2SaboHunger = true;
+			hungerSabotageTimer = 0.0f;
+		}
 	}
 	else if (characterSelectedPlayer2 == 3) {
 		CP_Image_Draw(cube, player2.x, player2.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+			HungryCubeAbility = 1;  // Activate the ability
+			spawnBurgersAroundCube(player2.x, player2.y, HungryCubeAbility);  // Spawn 6 burgers around the cube
+			HungryCubeAbility = 0;
+		}
 	}
 	else if (characterSelectedPlayer2 == 4) {
 		CP_Image_Draw(racoon, player2.x, player2.y, 100, 100, 255);
@@ -236,31 +320,31 @@ void Game_Update(void)
 	//player2 code
 	if (!player2Immobile) {
 		if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
-			player2.y -= pSpeed;
+			player2.y -= player2Speed;
 			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
 			{
-				player2.y += pSpeed;
+				player2.y += player2Speed;
 			}
 		}
 		if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
-			player2.x -= pSpeed;
+			player2.x -= player2Speed;
 			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
 			{
-				player2.x += pSpeed;
+				player2.x += player2Speed;
 			}
 		}
 		if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
-			player2.y += pSpeed;
+			player2.y += player2Speed;
 			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
 			{
-				player2.y -= pSpeed;
+				player2.y -= player2Speed;
 			}
 		}
 		if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
-			player2.x += pSpeed;
+			player2.x += player2Speed;
 			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
 			{
-				player2.x -= pSpeed;
+				player2.x -= player2Speed;
 			}
 		}
 		if (CP_Input_KeyDown(KEY_RIGHT_SHIFT) && mbar.y >= x * 18 / 50) {//if mana more than or equal to 1 charge
