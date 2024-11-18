@@ -139,6 +139,8 @@ void Game_Update(void)
 			}
 			else if (burgerEaten(player1.x, player1.y, pRadius) == -1) {
 				//rotten burger wtv wtv code
+				hbar.x -= x / 50;
+				
 				Score[0].playerTotalScore -= Rotten_Burger; //deduct score from player1
 				(Score[0].RottenBurgerCount)++;
 				hspeed.x *= 1.5;
@@ -165,6 +167,8 @@ void Game_Update(void)
 			}
 			else if (burgerEaten(player2.x, player2.y, pRadius) == -1) {
 				//rotten burger wtv wtv code
+				hbar.y -= x / 50;
+
 				Score[1].playerTotalScore -= Rotten_Burger; //deduct score for player2
 				(Score[1].RottenBurgerCount)++;
 				hspeed.y *= 1.5;
