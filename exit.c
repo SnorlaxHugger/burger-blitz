@@ -7,7 +7,8 @@
 
 CP_Font myFont;
 float textSize;
-CP_Image flee, labu, cube, racoon, honey;
+CP_Image flee, labu, cube, racoon, honey, chains;
+CP_Vector hbar;
 CP_Image end, background, replayimage, home;
 
 void End_Init(void)
@@ -62,8 +63,8 @@ void End_Update(void)
 
     char scoreText1[100];
     char scoreText2[100];
-    sprintf_s(scoreText1, sizeof(scoreText1), "Player 1 burger: %d", player1Score);
-    sprintf_s(scoreText2, sizeof(scoreText2), "Player 2 burger: %d", player2Score);
+    sprintf_s(scoreText1, sizeof(scoreText1), "Player 1 score: %d", player1Score);
+    sprintf_s(scoreText2, sizeof(scoreText2), "Player 2 score: %d", player2Score);
 
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 
@@ -72,7 +73,7 @@ void End_Update(void)
     CP_Font_DrawText("WINNER", 910, 300);
     CP_Vector imageloc;
     imageloc = CP_Vector_Set(1000.0f, 450.0f);
-    if (player1Score > player2Score) {
+    if (hbar.x > hbar.y) {
         if (characterSelectedPlayer1 == 1) {
             CP_Image_Draw(flee, imageloc.x, imageloc.y, 300, 300, 255);
         }
@@ -89,7 +90,7 @@ void End_Update(void)
             CP_Image_Draw(honey, imageloc.x, imageloc.y, 400, 400, 255);
         }
     }
-    else if (player2Score > player1Score) {
+    else if (hbar.y > hbar.x) {
         if (characterSelectedPlayer2 == 1) {
             CP_Image_Draw(flee, imageloc.x, imageloc.y, 300, 300, 255);
         }
