@@ -4,6 +4,7 @@
 #include"exit.h"
 #include "utils.h"
 #include "characterSelect_1p.h"
+#include "characterSelect_2p.h"
 #include <stdbool.h>
 #include <math.h>
 #include <stdio.h>

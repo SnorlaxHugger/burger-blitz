@@ -5,11 +5,13 @@
 #include "mode.h"
 #include "HowToPlay.h"
 #include "HowToPlayGamePlay.h"
+#include <stdbool.h>
 
 
 CP_Font myFont;
 float textSize;
 CP_Image mainmenu = NULL;
+CP_Sound backgroundMusic;
 
 void Main_Menu_Init(void)
 {
@@ -18,6 +20,8 @@ void Main_Menu_Init(void)
     textSize = 70.0f;
     CP_Settings_TextSize(textSize);
     mainmenu = CP_Image_Load("./Assets/logo-removebg-preview.png");
+    backgroundMusic = CP_Sound_Load("./Assets/Fuzzy_Burger_Place.mp3");
+    CP_Sound_PlayAdvanced(backgroundMusic, 0.5f, 1.0f, TRUE, CP_SOUND_GROUP_2);
 
 }
 
