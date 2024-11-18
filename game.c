@@ -292,6 +292,11 @@ void Game_Update(void)
 	}
 	else if (characterSelectedPlayer2 == 3) {
 		CP_Image_Draw(cube, player2.x, player2.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+			HungryCubeAbility = 1;  // Activate the ability
+			spawnBurgersAroundCube(player2.x, player2.y, HungryCubeAbility);  // Spawn 6 burgers around the cube
+			HungryCubeAbility = 0;
+		}
 	}
 	else if (characterSelectedPlayer2 == 4) {
 		CP_Image_Draw(racoon, player2.x, player2.y, 100, 100, 255);
