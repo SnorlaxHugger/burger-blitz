@@ -13,6 +13,8 @@
 CP_Image flee, labu, cube, racoon, honey, chains, wind, regburger, nightcap;
 CP_Vector player1, player2, hbar, mbar, hspeed;
 CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
+CP_Image background;
+
 //blue n orange for mana n hunger
 //orange n green for edible and rotten burger
 //red n yellow for p1 n p2
@@ -88,6 +90,7 @@ void Game_Init(void)
 	wind = CP_Image_Load("Assets/wind.png");
 	regburger = CP_Image_Load("Assets/REGBURGER.png");
 	nightcap = CP_Image_Load("Assets/nightcap.png");
+	background = CP_Image_Load("./Assets/background.png");
 
 
 	initBurgers();
@@ -98,9 +101,10 @@ void Game_Init(void)
 
 void Game_Update(void)
 {
-	CP_Graphics_ClearBackground(grey);
 	float x = (float)CP_System_GetWindowWidth();
 	float y = (float)CP_System_GetWindowHeight();
+	CP_Image_Draw(background, x / 2, y / 2, 1600.0f, 900.0f, 100);
+	CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 50));
 	//float chargeWidth = x * 6 / 50; //shit dont work
 
 
