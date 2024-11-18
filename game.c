@@ -7,7 +7,8 @@
 #include <stdbool.h>
 
 
-CP_Image flee, labu, cube, racoon, honey, chains,wind,regburger,nightcap;
+CP_Image flee, labu, cube, racoon, honey, chains;
+CP_Image wind, regburger, nightcap, sixburger;
 CP_Vector player1, player2, hbar, mbar, hspeed;
 CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
 //blue n orange for mana n hunger
@@ -67,6 +68,7 @@ void Game_Init(void)
 	wind = CP_Image_Load("Assets/wind.png");
 	regburger = CP_Image_Load("Assets/REGBURGER.png");
 	nightcap = CP_Image_Load("Assets/nightcap.png");
+	sixburger = CP_Image_Load("Assets/activate.png");
 
 	initBurgers();
 }
