@@ -16,10 +16,11 @@ typedef struct {
     int R, G, B, O;
 } burger;
 
-extern burger burgers[MAX_BURGERS];
+extern burger burgers[MAX_BURGERS+6];
 
 void initBurgers(void);
-void burgerSpawn(int index);
+void burgerSpawn(int index, float x, float y, int type);
+void spawnBurgersAroundCube(float hungryCubeX, float hungryCubeY, int abilityActivated);
 void spawnBurgersAutomatically(void);
 void spawnGoldenBurger(void);
 int burgerEaten(float playerx, float playery, float playerr);

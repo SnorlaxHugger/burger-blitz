@@ -2,8 +2,14 @@
 #include"mainmenu.h"
 #include"burgers.h"
 #include"exit.h"
+#include "utils.h"
+#include "characterSelect_1p.h"
+#include <stdbool.h>
+#include <math.h>
+#include <stdio.h>
 
-CP_Image flee, labu, cube, racoon, honey;
+
+CP_Image flee, labu, cube, racoon, honey, chains, wind, regburger, nightcap;
 CP_Vector player1, player2, hbar, mbar, hspeed;
 CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
 //blue n orange for mana n hunger
@@ -11,11 +17,37 @@ CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
 //red n yellow for p1 n p2
 //monochrome for admin stuff
 
-float pDiameter = 140.0f, pRadius = 70.0f, pSpeed; //player
+//circle diameter, radius, and speed
+float pDiameter = 140.0f, pRadius = 70.0f, pSpeed = 10.0f; //player
+
+int manaUsesP1 = 6;
+int manaUsesP2 = 6;
+bool player2Immobile = false; // Indicates if Player 2 is immobilized
+bool player1Immobile = false;
+
+bool player2hunger = false; // Indicates if Player 2 is immobilized
+bool player1hunger = false;
+
+bool player1SpeedDbl = false; //for Mr Flee Ability
+bool player2SpeedDbl = false;
+
+bool player1SaboHunger = false; //for Labu Ability
+bool player2SaboHunger = false;
+
+int HungryCubeAbility = 0;
+
+float speedModTimer = 0.0f;
+float hungerSabotageTimer = 0.0f;
+float immobilizationTimer = 0.0f; // Timer for immobilization duration
+const float immobilizationDuration = 2.0f;
+const float abilityDuration = 5.0f;
+int player1Score = 0;
+int player2Score = 0;
+float player1Speed;
+float player2Speed;
 
 void Game_Init(void)
 {
-	pSpeed = 10.0f;
 	CP_Settings_RectMode(CP_POSITION_CORNER);
 	player1.x = (float)CP_System_GetWindowWidth() / 3; //might change this to spawn charaters randomly
 	player1.y = (float)CP_System_GetWindowHeight() / 2;
@@ -27,8 +59,13 @@ void Game_Init(void)
 	hspeed.y = 10.0f;
 	mbar.x = 0; //p1 mana bar
 	mbar.y = 0;
-
+	player1Score = 0;
+	player2Score = 0;
+	player1Speed = pSpeed;
+	player2Speed = pSpeed;
 	
+
+	//colours
 	blue = CP_Color_Create(0, 100, 255, 160);
 	BGblue = CP_Color_Create(0, 0, 100, 140);
 	orange = CP_Color_Create(255, 116, 23, 150);
@@ -46,9 +83,15 @@ void Game_Init(void)
 	cube = CP_Image_Load("Assets/HungryCube.png");
 	racoon = CP_Image_Load("Assets/Racoon.png");
 	honey = CP_Image_Load("Assets/HoneyBear.png");
+	chains = CP_Image_Load("Assets/chains.png");
+	wind = CP_Image_Load("Assets/wind.png");
+	regburger = CP_Image_Load("Assets/REGBURGER.png");
+	nightcap = CP_Image_Load("Assets/nightcap.png");
 
 	initBurgers();
 }
+
+
 
 
 void Game_Update(void)
@@ -57,7 +100,7 @@ void Game_Update(void)
 	float x = (float)CP_System_GetWindowWidth();
 	float y = (float)CP_System_GetWindowHeight();
 	//float chargeWidth = x * 6 / 50; //shit dont work
-	
+
 
 	//speed and time things
 	float telapsed = CP_System_GetDt();
@@ -71,49 +114,289 @@ void Game_Update(void)
 	drawBurgers();
 
 
-	//player1 code
-	if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
-		player1.y -= pSpeed;
+	if (player2Immobile) {
+		immobilizationTimer += telapsed; // Increase the timer
+		if (immobilizationTimer >= immobilizationDuration) {
+			player2Immobile = false; // Release Player 2
+			immobilizationTimer = 0.0f; // Reset timer
+		}
 	}
-	if (CP_Input_KeyDown(KEY_A) && (player1.x > pRadius)) {
-		player1.x -= pSpeed;
+	if (player1Immobile) {
+		immobilizationTimer += telapsed; // Increase the timer
+		if (immobilizationTimer >= immobilizationDuration) {
+			player1Immobile = false; // Release Player 2
+			immobilizationTimer = 0.0f; // Reset timer
+		}
 	}
-	if (CP_Input_KeyDown(KEY_S) && (player1.y < y - pRadius)) {
-		player1.y += pSpeed;
+
+	if (player2hunger) {
+		immobilizationTimer += telapsed; // Increase the timer
+		CP_Image_Draw(nightcap, player1.x + 13, player1.y - 30, 120, 120, 255);
+		CP_Image_Draw(regburger, player1.x + 20, player1.y + 25, 25, 25, 255);
+		CP_Image_Draw(regburger, player1.x - 40, player1.y + 25, 25, 25, 255);
+		if (immobilizationTimer >= immobilizationDuration) {
+			player2hunger = false; // Release Player 2
+			immobilizationTimer = 0.0f; // Reset timer
+			hspeed.x = hspeed.y;
+		}
 	}
-	if (CP_Input_KeyDown(KEY_D) && (player1.x < x - pRadius)) {
-		player1.x += pSpeed;
+	if (player1hunger) {
+		immobilizationTimer += telapsed; // Increase the timer
+		CP_Image_Draw(nightcap, player2.x + 13, player2.y - 30, 120, 120, 255);
+		CP_Image_Draw(regburger, player2.x + 20, player2.y + 25, 25, 25, 255);
+		CP_Image_Draw(regburger, player2.x - 40, player2.y + 25, 25, 25, 255);
+		if (immobilizationTimer >= immobilizationDuration) {
+			player1hunger = false; // Release Player 2
+			immobilizationTimer = 0.0f; // Reset timer
+			hspeed.y = hspeed.x;
+		}
 	}
-	if (CP_Input_KeyDown(KEY_E) && mbar.x >= x * 18 / 50) {
-		mbar.x = 0;
-		//ability(character[i]);
+
+	if (player1SpeedDbl) { //Mr Flee Ability
+		speedModTimer += telapsed;
+		if (speedModTimer >= abilityDuration) {
+			player1Speed = false;
+			speedModTimer = 0.0f;
+			player1Speed = pSpeed;
+		}
 	}
+
+	if (player2SpeedDbl) { //Mr Flee Ability
+		speedModTimer += telapsed;
+		if (speedModTimer >= abilityDuration) {
+			player2Speed = false;
+			speedModTimer = 0.0f;
+			player2Speed = pSpeed;
+		}
+	}
+
+	if (player1SaboHunger) { //Labu Ability
+		hungerSabotageTimer += telapsed;
+		if (hungerSabotageTimer >= abilityDuration) {
+			player1hunger = false;
+			hungerSabotageTimer = 0.0f;
+			hspeed.y = hspeed.x;
+		}
+	}
+
+	if (player2SaboHunger) { //Labu Ability
+		hungerSabotageTimer += telapsed;
+		if (hungerSabotageTimer >= abilityDuration) {
+			player2hunger = false;
+			hungerSabotageTimer = 0.0f;
+			hspeed.x = hspeed.y;
+		}
+	}
+
+
+
+
+	if (!player1Immobile) {
+		//player1 code
+		if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
+			player1.y -= player1Speed;
+			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			{
+				player1.y += player1Speed;
+			}
+		}
+		if (CP_Input_KeyDown(KEY_A) && (player1.x > pRadius)) {
+			player1.x -= player1Speed;
+			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			{
+				player1.x += player1Speed;
+			}
+		}
+		if (CP_Input_KeyDown(KEY_S) && (player1.y < y - pRadius)) {
+			player1.y += player1Speed;
+			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			{
+				player1.y -= player1Speed;
+			}
+		}
+		if (CP_Input_KeyDown(KEY_D) && (player1.x < x - pRadius)) {
+			player1.x += player1Speed;
+			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			{
+				player1.x -= player1Speed;
+			}
+		}
+		if (CP_Input_KeyDown(KEY_E) && mbar.x >= x * 18 / 50) {
+			mbar.x = 0;
+			//ability(character[i]);
+		}
+	}
+
+	//circle around player 1
 	CP_Settings_Stroke(red);
 	CP_Settings_Fill(clear);
 	CP_Graphics_DrawCircle(player1.x, player1.y, pDiameter);
-	CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
 
-	//player2 code
-	if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
-		player2.y -= pSpeed;
+	if (characterSelectedPlayer1 == 1) {
+		CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+			player1Speed =pSpeed*2.0;
+			player1SpeedDbl = true;
+			speedModTimer = 0.0f;
+		}
+
 	}
-	if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
-		player2.x -= pSpeed;
+	else if (characterSelectedPlayer1 == 2) {
+		CP_Image_Draw(labu, player1.x, player1.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+			hspeed.y *= 2;
+			player1SaboHunger = true;
+			hungerSabotageTimer = 0.0f;
+		}
 	}
-	if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
-		player2.y += pSpeed;
+	else if (characterSelectedPlayer1 == 3) {
+		CP_Image_Draw(cube, player1.x, player1.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+			HungryCubeAbility = 1;  // Activate the ability
+			spawnBurgersAroundCube(player1.x, player1.y, HungryCubeAbility);  // Spawn 6 burgers around the cube
+			HungryCubeAbility = 0;
+		}
 	}
-	if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
-		player2.x += pSpeed;
+	else if (characterSelectedPlayer1 == 4) {
+		CP_Image_Draw(racoon, player1.x, player1.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+			player2Immobile = true; // Immobilize Player 2
+			immobilizationTimer = 0.0f;
+		}
 	}
-	if (CP_Input_KeyDown(KEY_RIGHT_SHIFT) && mbar.y >= x * 18 / 50) {//if mana more than or equal to 1 charge
-		mbar.y = 0;
-		//ability(character[i]);
+	else if (characterSelectedPlayer1 == 5) {
+		CP_Image_Draw(honey, player1.x, player1.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+			hspeed.x /= 3;
+			player2hunger = true;
+			immobilizationTimer = 0.0f;
+		}
 	}
+
+	if (characterSelectedPlayer2 == 1) {
+		CP_Image_Draw(flee, player2.x, player2.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+			player2Speed = pSpeed * 2.0;
+			player2SpeedDbl = true;
+			speedModTimer = 0.0f;
+		}
+	}
+	else if (characterSelectedPlayer2 == 2) {
+		CP_Image_Draw(labu, player2.x, player2.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+			hspeed.x *= 2;
+			player2SaboHunger = true;
+			hungerSabotageTimer = 0.0f;
+		}
+	}
+	else if (characterSelectedPlayer2 == 3) {
+		CP_Image_Draw(cube, player2.x, player2.y, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer2 == 4) {
+		CP_Image_Draw(racoon, player2.x, player2.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+			player1Immobile = true; // Immobilize Player 2
+			immobilizationTimer = 0.0f;
+		}
+	}
+	else if (characterSelectedPlayer2 == 5) {
+		CP_Image_Draw(honey, player2.x, player2.y, 100, 100, 255);
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+			hspeed.y /= 3;
+			player1hunger = true;
+			immobilizationTimer = 0.0f;
+		}
+	}
+
+	//circle around player 2
 	CP_Settings_Stroke(yellow);
 	CP_Settings_Fill(clear);
 	CP_Graphics_DrawCircle(player2.x, player2.y, pDiameter);
-	CP_Image_Draw(cube, player2.x, player2.y, 100, 100, 255);
+
+
+
+	//player2 code
+	if (!player2Immobile) {
+		if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
+			player2.y -= player2Speed;
+			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			{
+				player2.y += player2Speed;
+			}
+		}
+		if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
+			player2.x -= player2Speed;
+			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			{
+				player2.x += player2Speed;
+			}
+		}
+		if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
+			player2.y += player2Speed;
+			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			{
+				player2.y -= player2Speed;
+			}
+		}
+		if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
+			player2.x += player2Speed;
+			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			{
+				player2.x -= player2Speed;
+			}
+		}
+		if (CP_Input_KeyDown(KEY_RIGHT_SHIFT) && mbar.y >= x * 18 / 50) {//if mana more than or equal to 1 charge
+			mbar.y = 0;
+			//ability(character[i]);
+		}
+	}
+
+	// for raccoons ability sprite
+	if (player1Immobile)
+	{
+		CP_Image_Draw(chains, player1.x, player1.y, 100, 100, 255);
+	}
+	if (player2Immobile)
+	{
+		CP_Image_Draw(chains, player2.x, player2.y, 100, 100, 255);
+	}
+
+
+	////check if its intersecting
+	//if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+	//{
+	//	// check player 1
+	//	if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
+	//		player1.y += pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_A) && (player1.x > pRadius)) {
+	//		player1.x += pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_S) && (player1.y < y - pRadius)) {
+	//		player1.y -= pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_D) && (player1.x < x - pRadius)) {
+	//		player1.x -= pSpeed;
+	//	}
+
+	//	//check player 2
+	//	if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
+	//		player2.y += pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
+	//		player2.x += pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
+	//		player2.y -= pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
+	//		player2.x -= pSpeed;
+	//	}
+	//}
+
+	//ability sprites
+
+	//burger eating sprites
 
 	//burger eating checking effects and stuff
 	for (int i = 0; i < MAX_BURGERS; i++) {
@@ -125,6 +408,7 @@ void Game_Update(void)
 				if (mbar.x < x * 18 / 50) {
 					mbar.x += x * 2 / 50;
 				}
+				player1Score++;
 			}
 			else if (burgerEaten(player1.x, player1.y, pRadius) == -1) {
 				//rotten burger wtv wtv code
@@ -134,13 +418,14 @@ void Game_Update(void)
 			}
 
 
-			else if (burgers[i].exists && burgerEaten(player2.x, player2.y, pRadius) == 0){
+			else if (burgers[i].exists && burgerEaten(player2.x, player2.y, pRadius) == 0) {
 				if (hbar.y < x * 38 / 100) {
 					hbar.y += x / 50; // burgers[i].hunger;
 				}
 				if (mbar.y < x * 18 / 50) {
 					mbar.y += x * 2 / 50;
 				}
+				player2Score++;
 			}
 			else if (burgerEaten(player2.x, player2.y, pRadius) == -1) {
 				//rotten burger wtv wtv code
@@ -151,30 +436,72 @@ void Game_Update(void)
 		}
 	}
 
+
 	//HUNGER BAR THINGS, issue the bar can exceed the limit
+
+	CP_Vector hungerbar1, hungerbar2, hungerbarsize;
+	hungerbar1 = CP_Vector_Set(x * 5 / 50, y / 20);
+	hungerbarsize = CP_Vector_Set(x * 39 / 100, y / 20);
+	hungerbar2 = CP_Vector_Set(x * 45 / 50, y / 20);
 	CP_Settings_Stroke(BGorange);
 	CP_Settings_Fill(BGorange);
-	CP_Graphics_DrawRect(x * 5 / 50, y / 20, x * 39 / 100, y / 20); //P1
-	CP_Graphics_DrawRect(x * 45 / 50, y / 20, -x * 39 / 100, y / 20); //P2
+	CP_Graphics_DrawRect(hungerbar1.x, hungerbar1.y, hungerbarsize.x, hungerbarsize.y); //P1
+	CP_Graphics_DrawRect(hungerbar2.x, hungerbar2.y, -hungerbarsize.x, hungerbarsize.y); //P2
 	CP_Settings_Fill(orange);//dynamic
-	CP_Graphics_DrawRect(x * 5 / 50, y / 20, hbar.x, y / 20); //P1
-	CP_Graphics_DrawRect(x * 45 / 50, y / 20, -hbar.y, y / 20); //P2
+	CP_Graphics_DrawRect(hungerbar1.x, hungerbar1.y, hbar.x, hungerbarsize.y); //P1
+	CP_Graphics_DrawRect(hungerbar2.x, hungerbar2.y, -hbar.y, hungerbarsize.y); //P2
 
 	//mana bar things
-	CP_Settings_Stroke(BGblue);
-	CP_Settings_Fill(BGblue);
-	CP_Graphics_DrawRect(x * 5 / 50, y / 10, x * 18 / 50, y / 40); //P1 || 18 units for full mana bar, edit here for ability charges
-	CP_Graphics_DrawRect(x * 45 / 50, y / 10, -x * 18 / 50, y / 40); //P2
-	CP_Settings_Fill(blue);//dynamic
-	CP_Graphics_DrawRect(x * 5 / 50, y / 10, mbar.x, y / 40);
-	CP_Graphics_DrawRect(x * 45 / 50, y / 10, -mbar.y, y / 40);
+	double manabar_width = x * 18 / 50;
+	int manaSections = 6;
+	float manaSectionWidth = manabar_width / manaSections;
+	float remainingManaWidthP1 = manaUsesP1 * manaSectionWidth / 3; // Remaining width for Player 1
+	float remainingManaWidthP2 = manaUsesP2 * manaSectionWidth / 3; // Remaining width for Player 2
 
-	if (hbar.x < 0 || hbar.y<0) {//hbar is length, when length hits 0
-		CP_Engine_SetNextGameState(End_Init, End_Update, End_Exit);
+	// Check if 'E' key is pressed for Player 1
+	if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+		manaUsesP1--; // Use up one mana section
 	}
 
-	if (CP_Input_KeyDown(KEY_Q)) {
-		CP_Engine_SetNextGameState(Main_Menu_Init,Main_Menu_Update,Main_Menu_Exit);
+	// Check if 'Right Shift' key is pressed for Player 2
+	if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+		manaUsesP2--; // Use up one mana section
+	}
+
+	CP_Settings_Fill(CP_Color_Create(69, 128, 254, 225));
+	for (int i = 0; i < manaSections; i++) {
+		if (i < manaUsesP1) {
+			CP_Settings_Fill(CP_Color_Create(11, 0, 195, 180)); // Filled section color
+		}
+		else {
+			CP_Settings_Fill(CP_Color_Create(69, 128, 254, 225)); // Empty section color
+		}
+		CP_Graphics_DrawRect(hungerbar1.x + i * manaSectionWidth, y / 10, manaSectionWidth - 2, y / 40);
+	}
+
+	// Draw mana bar for Player 2
+	for (int i = 0; i < manaSections; i++) {
+		if (i < manaUsesP2) {
+			CP_Settings_Fill(CP_Color_Create(11, 0, 195, 180)); // Filled section color
+		}
+		else {
+			CP_Settings_Fill(CP_Color_Create(69, 128, 254, 225)); // Empty section color
+		}
+		CP_Graphics_DrawRect(hungerbar2.x - i * manaSectionWidth, y / 10, -manaSectionWidth + 2, y / 40);
+	}
+	//game ending condition
+	if (hbar.x < 0 || hbar.y < 0) {
+		CP_Engine_SetNextGameState(End_Init, End_Update, End_Exit);
+		manaUsesP1 = 6; // Reset to 6 when game ends
+		manaUsesP2 = 6;
+	}
+
+	//dont touch
+	if (CP_Input_KeyDown(KEY_Q)) // allows a key to be an input 
+	{
+		CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit); //go back to main menu
+		manaUsesP1 = 6; // Reset to 6 when game ends
+		manaUsesP2 = 6;
 	}
 }
 
