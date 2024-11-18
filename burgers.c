@@ -18,6 +18,8 @@ float timeSinceLastGoldenSpawn = 0.0f;
 static const float goldenSpawnInterval = 10.0f;
 int currentBurgerCount = 0;
 int abilityActivated = 0;  // Only to detect for Hungry Cube
+CP_Image REGBURGER;
+CP_Image ROTBURGER;
 
 
 void initBurgers(void) {
@@ -158,14 +160,23 @@ int burgerEaten(float playerx, float playery, float playerr) {
 
 
 void drawBurgers(void) {
+    REGBURGER = CP_Image_Load("Assets/REGBURGER.png");
+    ROTBURGER = CP_Image_Load("Assets/RBURGER.png");
+
     for (int i = 0; i < TOTAL_BURGERS; i++) {
         if (burgers[i].exists) {
-
             CP_Settings_Stroke(CP_Color_Create(burgers[i].R, burgers[i].G, burgers[i].B, burgers[i].O));
             CP_Settings_Fill(CP_Color_Create(burgers[i].R, burgers[i].G, burgers[i].B, burgers[i].O));
 
-            // Draw burger at specified location
-            CP_Graphics_DrawCircle(burgers[i].x, burgers[i].y, 2 * burgerRadius);  // Draw with radius
+            // Check burger type and draw appropriate image
+            if (burgers[i].type == 0) {
+                // Normal burger
+                CP_Image_Draw(REGBURGER, burgers[i].x, burgers[i].y, 100, 100, 255);
+            }
+            else if (burgers[i].type == -1) {
+                // Rotten burger
+                CP_Image_Draw(ROTBURGER, burgers[i].x, burgers[i].y, 150, 150, 255);
+            }
         }
     }
 }
@@ -182,6 +193,7 @@ void burgerRot(void) {
 
             if (timeSinceSpawn[i] >= ROT_TIME) {
                 burgers[i].type = -1;  // set as rotten
+
             }
         }
     }
