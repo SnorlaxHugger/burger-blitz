@@ -70,6 +70,8 @@ void Game_Init(void)
 	nightcap = CP_Image_Load("Assets/nightcap.png");
 	sixburger = CP_Image_Load("Assets/activate.png");
 
+	//this is the new stuff blah blah
+
 	initBurgers();
 }
 
