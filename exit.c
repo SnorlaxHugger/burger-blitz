@@ -63,8 +63,8 @@ void End_Update(void)
 
     char scoreText1[100];
     char scoreText2[100];
-    sprintf_s(scoreText1, sizeof(scoreText1), "Player 1 score: %d", player1Score);
-    sprintf_s(scoreText2, sizeof(scoreText2), "Player 2 score: %d", player2Score);
+    sprintf_s(scoreText1, sizeof(scoreText1), "Player 1 burgers: %d", player1Score);
+    sprintf_s(scoreText2, sizeof(scoreText2), "Player 2 burgers: %d", player2Score);
 
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 
