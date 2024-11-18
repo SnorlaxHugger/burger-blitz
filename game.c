@@ -89,6 +89,7 @@ void Game_Init(void)
 	regburger = CP_Image_Load("Assets/REGBURGER.png");
 	nightcap = CP_Image_Load("Assets/nightcap.png");
 
+
 	initBurgers();
 }
 
