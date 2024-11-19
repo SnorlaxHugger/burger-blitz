@@ -87,7 +87,7 @@ void End_Update(void)
             CP_Image_Draw(racoon, imageloc.x, imageloc.y, 300, 300, 255);
         }
         else if (characterSelectedPlayer1 == 5) {
-            CP_Image_Draw(honey, imageloc.x, imageloc.y, 400, 400, 255);
+            CP_Image_Draw(honey, imageloc.x, imageloc.y, 300, 300, 255);
         }
     }
     else if (hbar.y > hbar.x) {
@@ -104,7 +104,7 @@ void End_Update(void)
             CP_Image_Draw(racoon, imageloc.x, imageloc.y, 300, 300, 255);
         }
         else if (characterSelectedPlayer2 == 5) {
-            CP_Image_Draw(honey, imageloc.x, imageloc.y, 400, 400, 255);
+            CP_Image_Draw(honey, imageloc.x, imageloc.y, 300, 300, 255);
         }
     }
 
