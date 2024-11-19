@@ -156,6 +156,7 @@ void HowToPlay_Update(void) {
 	{
 		if (IsAreaClicked(BackX, BackY, Width, Height, xcoord, ycoord) == 1) // if within area of back and arrow button, go back to main menu.
 		{
+			
 			CP_Engine_SetNextGameState(HowToPlayGamePlay_Init, HowToPlayGamePlay_Update, HowToPlayGamePlay_Exit); //returns to GamePlay Page
 		}
 
@@ -163,6 +164,7 @@ void HowToPlay_Update(void) {
 		{
 			CP_Settings_Stroke(GetColorFromType(COLOR_BLACK)); //reset no stroke to the next game state
 			CP_Settings_StrokeWeight(3.0f);
+			CP_Settings_ImageMode(CP_POSITION_CENTER); //change back to default mode, or else other images in other game state will become buggy
 			CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit); //Back to menu
 		}
 
