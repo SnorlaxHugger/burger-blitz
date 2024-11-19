@@ -38,13 +38,18 @@ bool player2SpeedDbl = false;
 bool player1SaboHunger = false; //for Labu Ability
 bool player2SaboHunger = false;
 
+bool player1cubeA = false; // for cube sprite
+bool player2cubeA = false;
+
 int HungryCubeAbility = 0;
 
 float speedModTimer = 0.0f;
 float hungerSabotageTimer = 0.0f;
+float cubetimer = 0.0f;
 float immobilizationTimer = 0.0f; // Timer for immobilization duration
 const float immobilizationDuration = 2.0f;
 const float abilityDuration = 5.0f;
+const float abilityDuration2 = 2.0f;
 int player1Score = 0;
 int player2Score = 0;
 float player1Speed;
@@ -95,6 +100,7 @@ void Game_Init(void)
 	angry1 = CP_Image_Load("./Assets/angry1.png");
 	angry2 = CP_Image_Load("./Assets/angry2.png");
 	tornado = CP_Image_Load("./Assets/tornado.png");
+	activate = CP_Image_Load("./Assets/activate.png");
 
 
 	initBurgers();
@@ -204,6 +210,21 @@ void Game_Update(void)
 		}
 	}
 
+	if (player1cubeA) { //cube sprite
+		cubetimer += telapsed;
+		if (cubetimer >= abilityDuration2) {
+			player1cubeA = false;
+			cubetimer = 0.0f;
+		}
+	}
+	if (player2cubeA) { //cube sprite
+		cubetimer += telapsed;
+		if (cubetimer >= abilityDuration2) {
+			player2cubeA = false;
+			cubetimer = 0.0f;
+		}
+	}
+
 
 
 
@@ -271,6 +292,8 @@ void Game_Update(void)
 			HungryCubeAbility = 1;  // Activate the ability
 			spawnBurgersAroundCube(player1.x, player1.y, HungryCubeAbility);  // Spawn 6 burgers around the cube
 			HungryCubeAbility = 0;
+			player1cubeA = true;
+			cubetimer = 0.0f;
 		}
 	}
 	else if (characterSelectedPlayer1 == 4) {
@@ -311,6 +334,8 @@ void Game_Update(void)
 			HungryCubeAbility = 1;  // Activate the ability
 			spawnBurgersAroundCube(player2.x, player2.y, HungryCubeAbility);  // Spawn 6 burgers around the cube
 			HungryCubeAbility = 0;
+			player2cubeA = true;
+			cubetimer = 0.0f;
 		}
 	}
 	else if (characterSelectedPlayer2 == 4) {
@@ -391,6 +416,16 @@ void Game_Update(void)
 	if (player2SaboHunger) 
 	{ 
 		CP_Image_Draw(angry1, player1.x, player1.y-20, 75, 75, 255);
+	}
+
+	if (player1cubeA)
+	{
+		CP_Image_Draw(activate, player1.x, player1.y, 100, 100, 255);//sprite
+	}
+
+	if (player2cubeA)
+	{
+		CP_Image_Draw(activate, player2.x, player2.y, 100, 100, 255);//sprite
 	}
 
 
