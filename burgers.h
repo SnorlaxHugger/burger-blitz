@@ -14,6 +14,7 @@ typedef struct {
     //float hunger; //increase or decrease hunger bar (may just implement on game.c due to bar speed)
     //int mana;
     int R, G, B, O;
+    float fadeRatio;
 } burger;
 
 extern burger burgers[MAX_BURGERS+6];

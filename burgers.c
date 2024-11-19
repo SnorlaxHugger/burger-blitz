@@ -15,6 +15,7 @@ burger burgers[TOTAL_BURGERS];
 float timeSinceSpawn[MAX_BURGERS] = { 0 };
 float decomposeTimers[MAX_BURGERS] = { 0.0f };
 float timeSinceLastGoldenSpawn = 0.0f;
+float fadeRatio = 0.0f;
 static const float goldenSpawnInterval = 10.0f;
 int currentBurgerCount = 0;
 int abilityActivated = 0;  // Only to detect for Hungry Cube
@@ -165,35 +166,33 @@ void drawBurgers(void) {
 
     for (int i = 0; i < TOTAL_BURGERS; i++) {
         if (burgers[i].exists) {
-            CP_Settings_Stroke(CP_Color_Create(burgers[i].R, burgers[i].G, burgers[i].B, burgers[i].O));
-            CP_Settings_Fill(CP_Color_Create(burgers[i].R, burgers[i].G, burgers[i].B, burgers[i].O));
+            float alphaNormal = 255 * (1.0f - burgers[i].fadeRatio); // Normal burger fades out
+            float alphaRotten = 255 * burgers[i].fadeRatio;          // Rotten burger fades in
 
-            // Check burger type and draw appropriate image
-            if (burgers[i].type == 0) {
-                // Normal burger
-                CP_Image_Draw(REGBURGER, burgers[i].x, burgers[i].y, 100, 100, 255);
-            }
-            else if (burgers[i].type == -1) {
-                // Rotten burger
-                CP_Image_Draw(ROTBURGER, burgers[i].x, burgers[i].y, 150, 150, 255);
-            }
+            // Draw normal burger with decreasing opacity
+            CP_Image_Draw(REGBURGER, burgers[i].x, burgers[i].y, 100, 100, (int)alphaNormal);
+
+            // Draw rotten burger with increasing opacity
+            CP_Image_Draw(ROTBURGER, burgers[i].x, burgers[i].y, 170, 145, (int)alphaRotten);
         }
     }
 }
 
 void burgerRot(void) {
     for (int i = 0; i < MAX_BURGERS; i++) {
-        if (burgers[i].exists && burgers[i].type == 0) {
+        if (burgers[i].exists && burgers[i].type == 0) { // Normal burger
             timeSinceSpawn[i] += CP_System_GetDt();
             float ratio = timeSinceSpawn[i] / ROT_TIME;
+            burgers[i].fadeRatio = ratio; 
 
+            // Update color based on time
             burgers[i].R = (int)(255 * (1 - ratio));
-            burgers[i].G = (int)(173 * (1 - ratio) + 128 * ratio); //change the 128 for rotten burg colour
+            burgers[i].G = (int)(173 * (1 - ratio) + 128 * ratio);
             burgers[i].B = 1;
 
             if (timeSinceSpawn[i] >= ROT_TIME) {
-                burgers[i].type = -1;  // set as rotten
-
+                burgers[i].type = -1; // Fully rotten
+                burgers[i].fadeRatio = 1.0f; // Ensure fade ratio is 1
             }
         }
     }
