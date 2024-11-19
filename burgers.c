@@ -21,6 +21,7 @@ int currentBurgerCount = 0;
 int abilityActivated = 0;  // Only to detect for Hungry Cube
 CP_Image REGBURGER;
 CP_Image ROTBURGER;
+CP_Image GOLDBURGER;
 
 
 void initBurgers(void) {
@@ -31,6 +32,10 @@ void initBurgers(void) {
     }
     timeSinceLastGoldenSpawn = 0.0f;
     currentBurgerCount = 0;  // Reset burger count at initialization
+
+    REGBURGER = CP_Image_Load("Assets/REGBURGER.png");
+    ROTBURGER = CP_Image_Load("Assets/RBURGER.png");
+    GOLDBURGER = CP_Image_Load("Assets/GBURGER.png");
 }
 
 
@@ -43,18 +48,7 @@ void burgerSpawn(int index, float x, float y, int type) {
     burgers[index].type = type;
     burgers[index].exists = 1;
 
-    if (burgers[index].type == 1) {  // Golden Burger
-        burgers[index].R = 254;
-        burgers[index].G = 241;
-        burgers[index].B = 2;
-    }
-    else {  // Normal Burger
-        burgers[index].R = 255;
-        burgers[index].G = 173;
-        burgers[index].B = 1;
-    }
-
-    burgers[index].O = 255;  // Set full opacity
+    burgers[index].fadeRatio = 255;  // Set full opacity
     timeSinceSpawn[index] = 0;  // Reset spawn time
     decomposeTimers[index] = 0.0f;  // Reset decomposition timer
 }
@@ -115,20 +109,20 @@ void spawnBurgersAroundCube(float hungryCubeX, float hungryCubeY, int abilityAct
 
 
 void spawnGoldenBurger(void) {
-    timeSinceLastGoldenSpawn += CP_System_GetDt(); // time for spawning golden burger
+    timeSinceLastGoldenSpawn += CP_System_GetDt();  // Increment spawn timer
     if (timeSinceLastGoldenSpawn >= goldenSpawnInterval) {
-        for (int i = 0; i < MAX_BURGERS; i++) {
+        int goldenBurgerSpawned = 0;
+        for (int i = 0; i < TOTAL_BURGERS; i++) {
             if (!burgers[i].exists) {
-                burgers[i].x = (float)(rand() % CP_System_GetWindowWidth());
-                burgers[i].y = (float)(rand() % CP_System_GetWindowHeight());
-                burgers[i].exists = 1;
-                burgers[i].type = 1;  // 1 for golden burger
-                timeSinceLastGoldenSpawn = 0.0f;
+                burgerSpawn(i, rand() % CP_System_GetWindowWidth(), rand() % CP_System_GetWindowHeight(), 1);
+                timeSinceLastGoldenSpawn = 0.0f;  // Reset timer
+                goldenBurgerSpawned = 1;
                 break;
             }
         }
     }
 }
+
 
 
 
@@ -161,62 +155,59 @@ int burgerEaten(float playerx, float playery, float playerr) {
 
 
 void drawBurgers(void) {
-    REGBURGER = CP_Image_Load("Assets/REGBURGER.png");
-    ROTBURGER = CP_Image_Load("Assets/RBURGER.png");
-
     for (int i = 0; i < TOTAL_BURGERS; i++) {
         if (burgers[i].exists) {
-            float alphaNormal = 255 * (1.0f - burgers[i].fadeRatio); // Normal burger fades out
-            float alphaRotten = 255 * burgers[i].fadeRatio;          // Rotten burger fades in
-
-            // Draw normal burger with decreasing opacity
-            CP_Image_Draw(REGBURGER, burgers[i].x, burgers[i].y, 100, 100, (int)alphaNormal);
-
-            // Draw rotten burger with increasing opacity
-            CP_Image_Draw(ROTBURGER, burgers[i].x, burgers[i].y, 170, 145, (int)alphaRotten);
+            if (burgers[i].type == 0) {
+                CP_Image_Draw(REGBURGER, burgers[i].x, burgers[i].y, 150, 150, 255);
+                CP_Image_Draw(ROTBURGER, burgers[i].x, burgers[i].y, 150, 150, 255 * burgers[i].colourRatio);
+            }
+            if (burgers[i].type == -1) {
+                CP_Image_Draw(ROTBURGER, burgers[i].x, burgers[i].y, 150, 150, 255 * burgers[i].fadeRatio);
+            }
+            if (burgers[i].type == 1) {
+                CP_Image_Draw(GOLDBURGER, burgers[i].x, burgers[i].y, 150, 150, 255);
+            }
         }
     }
 }
+
 
 void burgerRot(void) {
     for (int i = 0; i < MAX_BURGERS; i++) {
         if (burgers[i].exists && burgers[i].type == 0) { // Normal burger
             timeSinceSpawn[i] += CP_System_GetDt();
             float ratio = timeSinceSpawn[i] / ROT_TIME;
-            burgers[i].fadeRatio = ratio; 
-
-            // Update color based on time
-            burgers[i].R = (int)(255 * (1 - ratio));
-            burgers[i].G = (int)(173 * (1 - ratio) + 128 * ratio);
-            burgers[i].B = 1;
-
+            burgers[i].colourRatio = ratio;
             if (timeSinceSpawn[i] >= ROT_TIME) {
                 burgers[i].type = -1; // Fully rotten
-                burgers[i].fadeRatio = 1.0f; // Ensure fade ratio is 1
+                burgers[i].colourRatio = 1.0f;
             }
         }
     }
 }
 
 
-
-
 void decompose(void) {
     for (int i = 0; i < MAX_BURGERS; i++) {
-        if (burgers[i].exists && burgers[i].type == -1) {
+        burgers[i].fadeRatio = 0;
+        if (burgers[i].exists && burgers[i].type == -1) { // if rotten burger
             decomposeTimers[i] += CP_System_GetDt();
-            float ratio = decomposeTimers[i] / DECOMPOSE_TIME;
+            burgers[i].fadeRatio = 1.0f - (decomposeTimers[i] / DECOMPOSE_TIME);
 
-            burgers[i].O = (int)(255 * (1 - ratio));
+            if (burgers[i].fadeRatio < 0.0f) {
+                burgers[i].fadeRatio = 0.0f;  // Ensure fadeRatio doesn't go negative
+            }
 
             if (decomposeTimers[i] >= DECOMPOSE_TIME) {
-                burgers[i].exists = 0;  // Burger decomposes
-                currentBurgerCount--;  // Decrease burger count when decomposed
+                burgers[i].exists = 0;
+                currentBurgerCount--;
                 decomposeTimers[i] = 0.0f;
             }
         }
     }
 }
+
+
 
 
 void updateBurgers(void) {
