@@ -48,9 +48,6 @@
     <ClCompile Include="..\HowToPlayGamePlay.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="countdown.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\game.h">
@@ -81,9 +78,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\HowToPlayGamePlay.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="countdown.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
