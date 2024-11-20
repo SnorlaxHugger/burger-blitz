@@ -11,7 +11,7 @@
 
 
 CP_Image flee, labu, cube, racoon, honey;
-CP_Image chains, wind, regburger, nightcap, angry1, angry2, activate, tornado;
+CP_Image chains, wind, regburger, nightcap, angry1, angry2, activate, tornado,sparkles;
 CP_Vector player1, player2, hbar, mbar, hspeed;
 CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear, white;
 CP_Image background;
@@ -40,6 +40,10 @@ bool player2SaboHunger = false;
 
 bool player1cubeA = false; // for cube sprite
 bool player2cubeA = false;
+
+bool player1eat = false; // sprite for burger eaten
+bool player2eat = false;
+
 bool songPlayed = false;
 
 int HungryCubeAbility = 0;
@@ -49,9 +53,11 @@ float hungerSabotageTimer = 0.0f;
 float cubetimer = 0.0f;
 float immobilizationTimer = 0.0f; // Timer for immobilization duration
 float immobilizationTimer1 = 0.0f;
+float eatTimer = 0.0f;
 const float immobilizationDuration = 2.0f;
 const float abilityDuration = 5.0f;
 const float abilityDuration2 = 2.0f;
+const float eatduration = 0.5f;
 int player1Score = 0;
 int player2Score = 0;
 float player1Speed;
@@ -106,6 +112,7 @@ void Game_Init(void)
 	angry2 = CP_Image_Load("./Assets/angry2.png");
 	tornado = CP_Image_Load("./Assets/tornado.png");
 	activate = CP_Image_Load("./Assets/activate.png");
+	sparkles = CP_Image_Load("./Assets/sparkles.png");
 
 	GameMusic = CP_Sound_Load("./Assets/possibleMusic.mp3");
 
@@ -223,6 +230,22 @@ void Game_Update(void)
 			player2hunger = false;
 			hungerSabotageTimer = 0.0f;
 			hspeed.x = hspeed.y;
+		}
+	}
+
+	if (player1eat) { 
+		eatTimer += telapsed;
+		if (eatTimer >= eatduration) {
+			player1eat = false;
+			eatTimer = 0.0f;
+		}
+	}
+
+	if (player2eat) {
+		eatTimer += telapsed;
+		if (eatTimer >= eatduration) {
+			player2eat = false;
+			eatTimer = 0.0f;
 		}
 	}
 
@@ -450,6 +473,16 @@ void Game_Update(void)
 		CP_Image_Draw(chains, player2.x, player2.y, 100, 100, 255);
 	}
 
+	if (player1eat)
+	{
+		CP_Image_Draw(sparkles, player1.x+35, player1.y-50, 50, 50, 255);
+	}
+
+	if (player2eat)
+	{
+		CP_Image_Draw(sparkles, player2.x+35, player2.y-50, 50, 50, 255);
+	}
+
 
 	// Burger eating checking effects and stuff
 	for (int i = 0; i < MAX_BURGERS; i++) {
@@ -463,6 +496,7 @@ void Game_Update(void)
 					}
 				}
 				player1Score++;
+				player1eat = true;
 				if (mbar.x < manabar_width) {
 					mbar.x += manawidth;
 					if (mbar.x == chargeWidth) {
@@ -486,6 +520,7 @@ void Game_Update(void)
 					}
 				}
 				player2Score++;
+				player2eat = true;
 				if (mbar.y < manabar_width) {
 					mbar.y += manawidth;
 					if (mbar.y == chargeWidth) {
