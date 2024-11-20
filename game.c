@@ -10,8 +10,7 @@
 #include <stdio.h>
 
 
-CP_Image flee, labu, cube, racoon, honey;
-CP_Image chains, wind, regburger, nightcap, angry1,angry2,activate,tornado;
+CP_Image flee, labu, cube, racoon, honey, chains, wind, regburger, nightcap;
 CP_Vector player1, player2, hbar, mbar, hspeed;
 CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
 CP_Image background;
@@ -40,20 +39,21 @@ bool player2SaboHunger = false;
 
 bool player1cubeA = false; // for cube sprite
 bool player2cubeA = false;
+bool songPlayed = false;
 
 int HungryCubeAbility = 0;
 
 float speedModTimer = 0.0f;
 float hungerSabotageTimer = 0.0f;
-float cubetimer = 0.0f;
 float immobilizationTimer = 0.0f; // Timer for immobilization duration
 const float immobilizationDuration = 2.0f;
 const float abilityDuration = 5.0f;
-const float abilityDuration2 = 2.0f;
 int player1Score = 0;
 int player2Score = 0;
 float player1Speed;
 float player2Speed;
+
+CP_Sound GameMusic;
 
 void Game_Init(void)
 {
@@ -72,7 +72,7 @@ void Game_Init(void)
 	player2Score = 0;
 	player1Speed = pSpeed;
 	player2Speed = pSpeed;
-	
+
 
 	//colours
 	blue = CP_Color_Create(0, 100, 255, 160);
@@ -97,10 +97,8 @@ void Game_Init(void)
 	regburger = CP_Image_Load("Assets/REGBURGER.png");
 	nightcap = CP_Image_Load("Assets/nightcap.png");
 	background = CP_Image_Load("./Assets/background.png");
-	angry1 = CP_Image_Load("./Assets/angry1.png");
-	angry2 = CP_Image_Load("./Assets/angry2.png");
-	tornado = CP_Image_Load("./Assets/tornado.png");
-	activate = CP_Image_Load("./Assets/activate.png");
+
+	GameMusic = CP_Sound_Load("./Assets/possibleMusic.mp3");
 
 
 	initBurgers();
@@ -111,6 +109,13 @@ void Game_Init(void)
 
 void Game_Update(void)
 {
+
+	if (!songPlayed) {
+		CP_Sound_PlayAdvanced(GameMusic, 1.0f, 1.0f, TRUE, CP_SOUND_GROUP_4);
+		songPlayed = true;
+	}
+
+
 	float x = (float)CP_System_GetWindowWidth();
 	float y = (float)CP_System_GetWindowHeight();
 	CP_Image_Draw(background, x / 2, y / 2, 1600.0f, 900.0f, 100);
@@ -158,7 +163,7 @@ void Game_Update(void)
 	}
 	if (player1hunger) {
 		immobilizationTimer += telapsed; // Increase the timer
-		CP_Image_Draw(nightcap, player2.x + 13, player2.y - 30, 120, 120, 255); //sprite
+		CP_Image_Draw(nightcap, player2.x + 13, player2.y - 30, 120, 120, 255);
 		CP_Image_Draw(regburger, player2.x + 20, player2.y + 25, 25, 25, 255);
 		CP_Image_Draw(regburger, player2.x - 40, player2.y + 25, 25, 25, 255);
 		if (immobilizationTimer >= immobilizationDuration) {
@@ -170,9 +175,7 @@ void Game_Update(void)
 
 	if (player1SpeedDbl) { //Mr Flee Ability
 		speedModTimer += telapsed;
-		CP_Image_Draw(tornado, player1.x, player1.y, 150, 150, 255);//sprite
 		if (speedModTimer >= abilityDuration) {
-			player1SpeedDbl = false;
 			player1Speed = false;
 			speedModTimer = 0.0f;
 			player1Speed = pSpeed;
@@ -181,9 +184,7 @@ void Game_Update(void)
 
 	if (player2SpeedDbl) { //Mr Flee Ability
 		speedModTimer += telapsed;
-		CP_Image_Draw(tornado, player2.x, player2.y, 150, 150, 255); // sprite
 		if (speedModTimer >= abilityDuration) {
-			player2SpeedDbl = false;
 			player2Speed = false;
 			speedModTimer = 0.0f;
 			player2Speed = pSpeed;
@@ -193,7 +194,6 @@ void Game_Update(void)
 	if (player1SaboHunger) { //Labu Ability
 		hungerSabotageTimer += telapsed;
 		if (hungerSabotageTimer >= abilityDuration) {
-			player1SaboHunger = false;
 			player1hunger = false;
 			hungerSabotageTimer = 0.0f;
 			hspeed.y = hspeed.x;
@@ -203,25 +203,9 @@ void Game_Update(void)
 	if (player2SaboHunger) { //Labu Ability
 		hungerSabotageTimer += telapsed;
 		if (hungerSabotageTimer >= abilityDuration) {
-			player2SaboHunger = false;
 			player2hunger = false;
 			hungerSabotageTimer = 0.0f;
 			hspeed.x = hspeed.y;
-		}
-	}
-
-	if (player1cubeA) { //cube sprite
-		cubetimer += telapsed;
-		if (cubetimer >= abilityDuration2) {
-			player1cubeA = false;
-			cubetimer = 0.0f;
-		}
-	}
-	if (player2cubeA) { //cube sprite
-		cubetimer += telapsed;
-		if (cubetimer >= abilityDuration2) {
-			player2cubeA = false;
-			cubetimer = 0.0f;
 		}
 	}
 
@@ -272,7 +256,7 @@ void Game_Update(void)
 	if (characterSelectedPlayer1 == 1) {
 		CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
 		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
-			player1Speed =pSpeed*2.0;
+			player1Speed = pSpeed * 2.0;
 			player1SpeedDbl = true;
 			speedModTimer = 0.0f;
 		}
@@ -292,8 +276,6 @@ void Game_Update(void)
 			HungryCubeAbility = 1;  // Activate the ability
 			spawnBurgersAroundCube(player1.x, player1.y, HungryCubeAbility);  // Spawn 6 burgers around the cube
 			HungryCubeAbility = 0;
-			player1cubeA = true;
-			cubetimer = 0.0f;
 		}
 	}
 	else if (characterSelectedPlayer1 == 4) {
@@ -334,8 +316,6 @@ void Game_Update(void)
 			HungryCubeAbility = 1;  // Activate the ability
 			spawnBurgersAroundCube(player2.x, player2.y, HungryCubeAbility);  // Spawn 6 burgers around the cube
 			HungryCubeAbility = 0;
-			player2cubeA = true;
-			cubetimer = 0.0f;
 		}
 	}
 	else if (characterSelectedPlayer2 == 4) {
@@ -407,27 +387,42 @@ void Game_Update(void)
 		CP_Image_Draw(chains, player2.x, player2.y, 100, 100, 255);
 	}
 
-	// for labu ability sprite
-	if (player1SaboHunger) 
-	{
-		CP_Image_Draw(angry1, player1.x, player1.y-20, 75, 75, 255);
-	}
 
-	if (player2SaboHunger) 
-	{ 
-		CP_Image_Draw(angry1, player1.x, player1.y-20, 75, 75, 255);
-	}
+	////check if its intersecting
+	//if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+	//{
+	//	// check player 1
+	//	if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
+	//		player1.y += pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_A) && (player1.x > pRadius)) {
+	//		player1.x += pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_S) && (player1.y < y - pRadius)) {
+	//		player1.y -= pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_D) && (player1.x < x - pRadius)) {
+	//		player1.x -= pSpeed;
+	//	}
 
-	if (player1cubeA)
-	{
-		CP_Image_Draw(activate, player1.x, player1.y, 100, 100, 255);//sprite
-	}
+	//	//check player 2
+	//	if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
+	//		player2.y += pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
+	//		player2.x += pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
+	//		player2.y -= pSpeed;
+	//	}
+	//	if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
+	//		player2.x -= pSpeed;
+	//	}
+	//}
 
-	if (player2cubeA)
-	{
-		CP_Image_Draw(activate, player2.x, player2.y, 100, 100, 255);//sprite
-	}
+	//ability sprites
 
+	//burger eating sprites
 
 	//burger eating checking effects and stuff
 	for (int i = 0; i < MAX_BURGERS; i++) {
@@ -522,6 +517,7 @@ void Game_Update(void)
 	}
 	//game ending condition
 	if (hbar.x < 0 || hbar.y < 0) {
+		CP_Sound_StopGroup(CP_SOUND_GROUP_4);
 		CP_Engine_SetNextGameState(End_Init, End_Update, End_Exit);
 		manaUsesP1 = 6; // Reset to 6 when game ends
 		manaUsesP2 = 6;
@@ -534,6 +530,7 @@ void Game_Update(void)
 		manaUsesP1 = 6; // Reset to 6 when game ends
 		manaUsesP2 = 6;
 	}
+
 }
 
 void Game_Exit(void)

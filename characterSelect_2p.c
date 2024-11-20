@@ -2,6 +2,7 @@
 #include "game.h"
 #include "utils.h"
 #include "characterSelect_1p.h"
+#include "countdown.h"
 
 CP_Font myFont;
 CP_Image MrFlee;
@@ -36,7 +37,7 @@ int characterSelectedPlayer2;
 CP_Sound backgroundMusic;
 
 enum Character_Player {
-    MrFlee1=1   ,
+    MrFlee1 = 1,
     LabuMeow2,
     HungryCube3,
     Racoon4,
@@ -329,7 +330,7 @@ void Character2_Update(void)
         if (characterSelectedPlayer2 == HoneyBear5) CP_Image_Draw(Player2, 1510, 760, 100, 100, 255);
 
         if (selectedPlayer1 == Selected && selectedPlayer2 == Selected) {
-            CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+            CP_Engine_SetNextGameState(Countdown_Init, Countdown_Update, Countdown_Exit);
         }
     }
 }

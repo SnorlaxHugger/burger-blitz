@@ -11,14 +11,12 @@ CP_Font myFont;
 float textSize;
 float mouseX;
 float mouseY;
-float startButtonX;
-float startButtonY;
-float exitButtonX;
-float exitButtonY;
-CP_Sound hoverSound;
-CP_Sound clickSound;
-bool isHoveringSingle = false;
-bool isHoveringMulti = false;
+int countdown = 4;
+char snum[5];
+float last_time = 0;
+CP_Image background;
+CP_Sound countdownSound;
+bool soundPlayed;
 
 
 
@@ -26,35 +24,57 @@ bool isHoveringMulti = false;
 void Countdown_Init(void)
 {
     myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
-    hoverSound = CP_Sound_Load("Assets/Bite.mp3");
     textSize = 100.0f;
     CP_Settings_TextSize(textSize);
+    background = CP_Image_Load("./Assets/background.png");
+    countdownSound = CP_Sound_Load("./Assets/Countdown.mp3");
 }
 
 void Countdown_Update(void)
 {
+
+    float x = (float)CP_System_GetWindowWidth();
+    float y = (float)CP_System_GetWindowHeight();
     // Clear the background
-    CP_Graphics_ClearBackground(CP_Color_Create(118, 208, 245, 255));
+    CP_Image_Draw(background, x / 2, y / 2, 1600.0f, 900.0f, 100);
+    CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 50));
 
     // Set the rectangle drawing mode to CENTER
     CP_Settings_RectMode(CP_POSITION_CENTER);
 
-    // Detect mouse position
-    mouseX = CP_Input_GetMouseX();
-    mouseY = CP_Input_GetMouseY();
 
-    // Define button colors
-    CP_Color buttonColor = CP_Color_Create(255, 200, 200, 255);  // Button fill color
-    CP_Color defaultBorderColor = CP_Color_Create(0, 0, 0, 255); // Default black border
-    CP_Color hoverBorderColor = CP_Color_Create(255, 0, 0, 255); // Red border on hover
+    itoa(countdown, snum, 10);
+    if (countdown > 0) {
+        CP_Font_DrawText(snum, x / 2, y / 2);
+    }
+    else {
+        CP_Font_DrawText("GO!", x / 2, y / 2);
+    }
 
-    // Set fixed button dimensions
-    float buttonWidth = 600;
-    float buttonHeight = 700;
 
-    // Calculate positions for a centered layout
-    float windowWidth = CP_System_GetWindowWidth();
-    float windowHeight = CP_System_GetWindowHeight();
+    if (CP_System_GetSeconds() - last_time >= 1.0f) {
+        last_time = CP_System_GetSeconds();
+        countdown--;
+
+
+        //if (countdown < 0) {
+        //    countdown = 0;
+        //}
+
+
+        if (countdown == -1) {
+            CP_Sound_StopGroup(CP_SOUND_GROUP_3);
+            CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+        }
+
+    }
+
+    if (!soundPlayed && countdown > 0) {
+        CP_Sound_PlayAdvanced(countdownSound, 0.5f, 1.0f, FALSE, CP_SOUND_GROUP_3);
+        soundPlayed = true;
+    }
+
+
 
 }
 
