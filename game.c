@@ -13,7 +13,7 @@
 CP_Image flee, labu, cube, racoon, honey;
 CP_Image chains, wind, regburger, nightcap, angry1, angry2, activate, tornado;
 CP_Vector player1, player2, hbar, mbar, hspeed;
-CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear;
+CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear, white;
 CP_Image background;
 
 //blue n orange for mana n hunger
@@ -89,6 +89,7 @@ void Game_Init(void)
 	grey = CP_Color_Create(200, 200, 200, 255);
 	black = CP_Color_Create(0, 0, 0, 255);
 	clear = CP_Color_Create(0, 0, 0, 0);
+	white = CP_Color_Create(255, 255, 255, 255);
 
 	//load the charaters
 	flee = CP_Image_Load("Assets/MrFlee.png");
@@ -309,7 +310,7 @@ void Game_Update(void)
 			HungryCubeAbility = 0;
 			player1cubeA = true;
 			cubetimer = 0.0f;
-			player2Immobile = false;
+			/*player2Immobile = false;*/
 		}
 	}
 	else if (characterSelectedPlayer1 == 4) {
@@ -355,7 +356,7 @@ void Game_Update(void)
 			HungryCubeAbility = 0;
 			player2cubeA = true;
 			cubetimer = 0.0f;
-			player1Immobile = false;
+			/*player1Immobile = false;*/
 		}
 	}
 	else if (characterSelectedPlayer2 == 4) {
@@ -567,6 +568,48 @@ void Game_Update(void)
 		CP_Graphics_DrawRect(hungerbar2.x - i * manaSectionWidth, y / 10, -manaSectionWidth + 2, y / 40);
 	}
 	*/
+	CP_Settings_Stroke(black);
+	CP_Settings_Fill(white);
+	CP_Graphics_DrawCircle(100.0f, 80.0f, pDiameter);
+
+	CP_Settings_Stroke(black);
+	CP_Settings_Fill(white);
+	CP_Graphics_DrawCircle(1500.0f, 80.0f, pDiameter);
+
+	if (characterSelectedPlayer1 == 1) {
+		CP_Image_Draw(flee, 100.0f, 80.0f, 100, 100, 255);
+
+	}
+	else if (characterSelectedPlayer1 == 2) {
+		CP_Image_Draw(labu, 100.0f, 80.0f, 100, 100, 255);
+		}
+	
+	else if (characterSelectedPlayer1 == 3) {
+		CP_Image_Draw(cube, 100.0f, 80.0f, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer1 == 4) {
+		CP_Image_Draw(racoon, 100.0f, 80.0f, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer1 == 5) {
+		CP_Image_Draw(honey, 100.0f, 80.0f, 100, 100, 255);
+	}
+
+	if (characterSelectedPlayer2 == 1) {
+		CP_Image_Draw(flee, 1500.0f, 80.0f, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer2 == 2) {
+		CP_Image_Draw(labu, 1500.0f, 80.0f, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer2 == 3) {
+		CP_Image_Draw(cube, 1500.0f, 80.0f, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer2 == 4) {
+		CP_Image_Draw(racoon, 1500.0f, 80.0f, 100, 100, 255);
+	}
+	else if (characterSelectedPlayer2 == 5) {
+		CP_Image_Draw(honey, 1500.0f, 80.0f, 100, 100, 255);
+	}
+
 	//game ending condition
 	if (hbar.x < 0 || hbar.y < 0) {
 		CP_Sound_StopGroup(CP_SOUND_GROUP_4);
