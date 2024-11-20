@@ -288,6 +288,7 @@ void Game_Update(void)
 			player1Speed = pSpeed * 2.0;
 			player1SpeedDbl = true;
 			speedModTimer = 0.0f;
+			player2Immobile = false;
 		}
 
 	}
@@ -297,6 +298,7 @@ void Game_Update(void)
 			hspeed.y *= 2;
 			player1SaboHunger = true;
 			hungerSabotageTimer = 0.0f;
+			player2Immobile = false;
 		}
 	}
 	else if (characterSelectedPlayer1 == 3) {
@@ -323,6 +325,7 @@ void Game_Update(void)
 			hspeed.x /= 3;
 			player2hunger = true;
 			immobilizationTimer1 = 0.0f;
+			player2Immobile = false;
 		}
 	}
 
@@ -332,6 +335,7 @@ void Game_Update(void)
 			player2Speed = pSpeed * 2.0;
 			player2SpeedDbl = true;
 			speedModTimer = 0.0f;
+			player1Immobile = false;
 		}
 	}
 	else if (characterSelectedPlayer2 == 2) {
@@ -340,6 +344,7 @@ void Game_Update(void)
 			hspeed.x *= 2;
 			player2SaboHunger = true;
 			hungerSabotageTimer = 0.0f;
+			player1Immobile = false;
 		}
 	}
 	else if (characterSelectedPlayer2 == 3) {
@@ -366,6 +371,7 @@ void Game_Update(void)
 			hspeed.y /= 3;
 			player1hunger = true;
 			immobilizationTimer1 = 0.0f;
+			player1Immobile = false;
 		}
 	}
 
