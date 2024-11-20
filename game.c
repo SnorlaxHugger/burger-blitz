@@ -239,9 +239,6 @@ void Game_Update(void)
 	}
 
 
-
-
-
 	if (!player1Immobile) {
 		//player1 code
 		if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
@@ -308,6 +305,7 @@ void Game_Update(void)
 			HungryCubeAbility = 0;
 			player1cubeA = true;
 			cubetimer = 0.0f;
+			player2Immobile = false;
 		}
 	}
 	else if (characterSelectedPlayer1 == 4) {
@@ -350,6 +348,7 @@ void Game_Update(void)
 			HungryCubeAbility = 0;
 			player2cubeA = true;
 			cubetimer = 0.0f;
+			player1Immobile = false;
 		}
 	}
 	else if (characterSelectedPlayer2 == 4) {
