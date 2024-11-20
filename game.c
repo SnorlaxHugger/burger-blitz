@@ -397,15 +397,7 @@ void Game_Update(void)
 		}
 	}
 
-	// for raccoons ability sprite
-	if (player1Immobile)
-	{
-		CP_Image_Draw(chains, player1.x, player1.y, 100, 100, 255);
-	}
-	if (player2Immobile)
-	{
-		CP_Image_Draw(chains, player2.x, player2.y, 100, 100, 255);
-	}
+
 
 	// for labu ability sprite
 	if (player1SaboHunger) 
@@ -426,6 +418,16 @@ void Game_Update(void)
 	if (player2cubeA)
 	{
 		CP_Image_Draw(activate, player2.x, player2.y, 100, 100, 255);//sprite
+	}
+
+	// for raccoons ability sprite
+	if (player1Immobile)
+	{
+		CP_Image_Draw(chains, player1.x, player1.y, 100, 100, 255);
+	}
+	if (player2Immobile)
+	{
+		CP_Image_Draw(chains, player2.x, player2.y, 100, 100, 255);
 	}
 
 
