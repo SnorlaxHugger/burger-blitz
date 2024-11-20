@@ -11,7 +11,7 @@ CP_Font myFont;
 float textSize;
 float mouseX;
 float mouseY;
-int countdown = 4;
+int countdown;
 char snum[5];
 float last_time = 0;
 CP_Image background;
@@ -22,7 +22,9 @@ bool soundPlayed;
 
 
 void Countdown_Init(void)
-{
+{   
+    countdown = 4;
+    soundPlayed = false;
     myFont = CP_Font_Load("Assets/Exo2-Regular.ttf");
     textSize = 100.0f;
     CP_Settings_TextSize(textSize);
