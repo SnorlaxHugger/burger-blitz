@@ -415,7 +415,7 @@ void Game_Update(void)
 
 	if (player2SaboHunger) 
 	{ 
-		CP_Image_Draw(angry1, player1.x, player1.y-20, 75, 75, 255);
+		CP_Image_Draw(angry1, player2.x, player2.y-20, 75, 75, 255);
 	}
 
 	if (player1cubeA)
