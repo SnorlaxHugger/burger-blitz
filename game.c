@@ -8,11 +8,12 @@
 #include <stdbool.h>
 #include <math.h>
 #include <stdio.h>
+#include"shared.h"
 
 
 CP_Image flee, labu, cube, racoon, honey;
 CP_Image chains, wind, regburger, nightcap, angry1, angry2, activate, tornado,sparkles;
-CP_Vector player1, player2, hbar, mbar, hspeed;
+CP_Vector player, player2, hbar, mbar, hspeed;
 CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear, white;
 CP_Image background;
 
@@ -21,11 +22,12 @@ CP_Image background;
 //red n yellow for p1 n p2
 //monochrome for admin stuff
 
-//circle diameter, radius, and speed
-float pDiameter = 140.0f, pRadius = 70.0f, pSpeed = 10.0f; //player
 
 int charges1 = 0;
 int charges2 = 0;
+
+float pDiameter = 140.0f, pRadius = 70.0f, pSpeed = 10.0f; //player
+
 bool player2Immobile = false; // Indicates if Player 2 is immobilized
 bool player1Immobile = false;
 
@@ -68,8 +70,8 @@ CP_Sound GameMusic;
 void Game_Init(void)
 {
 	CP_Settings_RectMode(CP_POSITION_CORNER);
-	player1.x = (float)CP_System_GetWindowWidth() / 3; //might change this to spawn charaters randomly
-	player1.y = (float)CP_System_GetWindowHeight() / 2;
+	player.x = (float)CP_System_GetWindowWidth() / 3; //might change this to spawn charaters randomly
+	player.y = (float)CP_System_GetWindowHeight() / 2;
 	player2.x = (float)CP_System_GetWindowWidth() * 2 / 3;
 	player2.y = (float)CP_System_GetWindowHeight() / 2;
 	hbar.x = (float)CP_System_GetWindowWidth() * 39 / 100; //p1 hunger bar
@@ -170,9 +172,9 @@ void Game_Update(void)
 
 	if (player2hunger) {
 		immobilizationTimer1 += telapsed; // Increase the timer
-		CP_Image_Draw(nightcap, player1.x + 13, player1.y - 30, 120, 120, 255);
-		CP_Image_Draw(regburger, player1.x + 20, player1.y + 25, 25, 25, 255);
-		CP_Image_Draw(regburger, player1.x - 40, player1.y + 25, 25, 25, 255);
+		CP_Image_Draw(nightcap, player.x + 13, player.y - 30, 120, 120, 255);
+		CP_Image_Draw(regburger, player.x + 20, player.y + 25, 25, 25, 255);
+		CP_Image_Draw(regburger, player.x - 40, player.y + 25, 25, 25, 255);
 		if (immobilizationTimer1 >= immobilizationDuration) {
 			player2hunger = false; // Release Player 2
 			immobilizationTimer1 = 0.0f; // Reset timer
@@ -193,7 +195,7 @@ void Game_Update(void)
 
 	if (player1SpeedDbl) { //Mr Flee Ability
 		speedModTimer += telapsed;
-		CP_Image_Draw(tornado, player1.x, player1.y, 150, 150, 255);//sprite
+		CP_Image_Draw(tornado, player.x, player.y, 150, 150, 255);//sprite
 		if (speedModTimer >= abilityDuration) {
 			player1SpeedDbl = false;
 			player1Speed = false;
@@ -267,32 +269,32 @@ void Game_Update(void)
 
 	if (!player1Immobile) {
 		//player1 code
-		if (CP_Input_KeyDown(KEY_W) && (player1.y > pRadius)) {
-			player1.y -= player1Speed;
-			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+		if (CP_Input_KeyDown(KEY_W) && (player.y > pRadius)) {
+			player.y -= player1Speed;
+			if (AreCirclesIntersecting(player.x, player.y, pRadius, player2.x, player2.y, pRadius))
 			{
-				player1.y += player1Speed;
+				player.y += player1Speed;
 			}
 		}
-		if (CP_Input_KeyDown(KEY_A) && (player1.x > pRadius)) {
-			player1.x -= player1Speed;
-			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+		if (CP_Input_KeyDown(KEY_A) && (player.x > pRadius)) {
+			player.x -= player1Speed;
+			if (AreCirclesIntersecting(player.x, player.y, pRadius, player2.x, player2.y, pRadius))
 			{
-				player1.x += player1Speed;
+				player.x += player1Speed;
 			}
 		}
-		if (CP_Input_KeyDown(KEY_S) && (player1.y < y - pRadius)) {
-			player1.y += player1Speed;
-			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+		if (CP_Input_KeyDown(KEY_S) && (player.y < y - pRadius)) {
+			player.y += player1Speed;
+			if (AreCirclesIntersecting(player.x, player.y, pRadius, player2.x, player2.y, pRadius))
 			{
-				player1.y -= player1Speed;
+				player.y -= player1Speed;
 			}
 		}
-		if (CP_Input_KeyDown(KEY_D) && (player1.x < x - pRadius)) {
-			player1.x += player1Speed;
-			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+		if (CP_Input_KeyDown(KEY_D) && (player.x < x - pRadius)) {
+			player.x += player1Speed;
+			if (AreCirclesIntersecting(player.x, player.y, pRadius, player2.x, player2.y, pRadius))
 			{
-				player1.x -= player1Speed;
+				player.x -= player1Speed;
 			}
 		}
 		if (CP_Input_KeyDown(KEY_E) && mbar.x >= x * 18 / 50) {
@@ -304,10 +306,10 @@ void Game_Update(void)
 	//circle around player 1
 	CP_Settings_Stroke(red);
 	CP_Settings_Fill(clear);
-	CP_Graphics_DrawCircle(player1.x, player1.y, pDiameter);
+	CP_Graphics_DrawCircle(player.x, player.y, pDiameter);
 
 	if (characterSelectedPlayer1 == 1) {
-		CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
+		CP_Image_Draw(flee, player.x, player.y, 100, 100, 255);
 		if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 			player1Speed = pSpeed * 2.0;
 			player1SpeedDbl = true;
@@ -317,7 +319,7 @@ void Game_Update(void)
 
 	}
 	else if (characterSelectedPlayer1 == 2) {
-		CP_Image_Draw(labu, player1.x, player1.y, 100, 100, 255);
+		CP_Image_Draw(labu, player.x, player.y, 100, 100, 255);
 		if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 			hspeed.y *= 2;
 			player1SaboHunger = true;
@@ -326,10 +328,10 @@ void Game_Update(void)
 		}
 	}
 	else if (characterSelectedPlayer1 == 3) {
-		CP_Image_Draw(cube, player1.x, player1.y, 100, 100, 255);
+		CP_Image_Draw(cube, player.x, player.y, 100, 100, 255);
 		if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 			HungryCubeAbility = 1;  // Activate the ability
-			spawnBurgersAroundCube(player1.x, player1.y, HungryCubeAbility);  // Spawn 6 burgers around the cube
+			spawnBurgersAroundCube(player.x, player.y, HungryCubeAbility);  // Spawn 6 burgers around the cube
 			HungryCubeAbility = 0;
 			player1cubeA = true;
 			cubetimer = 0.0f;
@@ -337,14 +339,14 @@ void Game_Update(void)
 		}
 	}
 	else if (characterSelectedPlayer1 == 4) {
-		CP_Image_Draw(racoon, player1.x, player1.y, 100, 100, 255);
+		CP_Image_Draw(racoon, player.x, player.y, 100, 100, 255);
 		if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 			player2Immobile = true; // Immobilize Player 2
 			immobilizationTimer = 0.0f;
 		}
 	}
 	else if (characterSelectedPlayer1 == 5) {
-		CP_Image_Draw(honey, player1.x, player1.y, 100, 100, 255);
+		CP_Image_Draw(honey, player.x, player.y, 100, 100, 255);
 		if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 			hspeed.x /= 3;
 			player2hunger = true;
@@ -410,28 +412,28 @@ void Game_Update(void)
 	if (!player2Immobile) {
 		if (CP_Input_KeyDown(KEY_UP) && (player2.y > pRadius)) {
 			player2.y -= player2Speed;
-			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			if (AreCirclesIntersecting(player.x, player.y, pRadius, player2.x, player2.y, pRadius))
 			{
 				player2.y += player2Speed;
 			}
 		}
 		if (CP_Input_KeyDown(KEY_LEFT) && (player2.x > pRadius)) {
 			player2.x -= player2Speed;
-			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			if (AreCirclesIntersecting(player.x, player.y, pRadius, player2.x, player2.y, pRadius))
 			{
 				player2.x += player2Speed;
 			}
 		}
 		if (CP_Input_KeyDown(KEY_DOWN) && (player2.y < y - pRadius)) {
 			player2.y += player2Speed;
-			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			if (AreCirclesIntersecting(player.x, player.y, pRadius, player2.x, player2.y, pRadius))
 			{
 				player2.y -= player2Speed;
 			}
 		}
 		if (CP_Input_KeyDown(KEY_RIGHT) && (player2.x < x - pRadius)) {
 			player2.x += player2Speed;
-			if (AreCirclesIntersecting(player1.x, player1.y, pRadius, player2.x, player2.y, pRadius))
+			if (AreCirclesIntersecting(player.x, player.y, pRadius, player2.x, player2.y, pRadius))
 			{
 				player2.x -= player2Speed;
 			}
@@ -445,7 +447,7 @@ void Game_Update(void)
 	// for labu ability sprite
 	if (player1SaboHunger)
 	{
-		CP_Image_Draw(angry1, player1.x, player1.y - 20, 75, 75, 255);
+		CP_Image_Draw(angry1, player.x, player.y - 20, 75, 75, 255);
 	}
 
 	if (player2SaboHunger)
@@ -455,7 +457,7 @@ void Game_Update(void)
 
 	if (player1cubeA)
 	{
-		CP_Image_Draw(activate, player1.x, player1.y, 100, 100, 255);//sprite
+		CP_Image_Draw(activate, player.x, player.y, 100, 100, 255);//sprite
 	}
 
 	if (player2cubeA)
@@ -466,7 +468,7 @@ void Game_Update(void)
 	// for raccoons ability sprite
 	if (player1Immobile)
 	{
-		CP_Image_Draw(chains, player1.x, player1.y, 100, 100, 255);
+		CP_Image_Draw(chains, player.x, player.y, 100, 100, 255);
 	}
 	if (player2Immobile)
 	{
@@ -475,7 +477,7 @@ void Game_Update(void)
 
 	if (player1eat)
 	{
-		CP_Image_Draw(sparkles, player1.x+35, player1.y-50, 50, 50, 255);
+		CP_Image_Draw(sparkles, player.x+35, player.y-50, 50, 50, 255);
 	}
 
 	if (player2eat)
@@ -487,7 +489,7 @@ void Game_Update(void)
 	// Burger eating checking effects and stuff
 	for (int i = 0; i < MAX_BURGERS; i++) {
 		if (burgers[i].exists) {
-			int result1 = burgerEaten(player1.x, player1.y, pRadius);
+			int result1 = burgerEaten(player.x, player.y, pRadius);
 			if (result1 == 0) {
 				if (hbar.x < x * 38 / 100) {
 					hbar.x += x / 50;

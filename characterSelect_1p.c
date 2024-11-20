@@ -1,5 +1,5 @@
 #include "cprocessing.h"
-#include "game.h"
+#include "solo.h"
 #include "utils.h"
 #include "characterSelect_1p.h"
 
@@ -114,9 +114,6 @@ void Character1_Update(void)
         if (characterSelectedPlayer1 == Selected) {
             CP_Settings_Stroke(CP_Color_Create(255, 0, 0, 255));  // Red border for Player 1's selected character
         }
-        else if (characterSelectedPlayer2 == Selected) {
-            CP_Settings_Stroke(CP_Color_Create(55, 141, 254, 255));  // Blue border for Player 2's selected character
-        }
         else {
             CP_Settings_Stroke(black);  // Default black border for unselected characters
         }
@@ -126,26 +123,10 @@ void Character1_Update(void)
 
         if (IsAreaClicked(FleeButtonX, FleeButtonY, buttonWidth, buttonHeight, mouseX, mouseY) == 1) {
             if (selectedPlayer1 == NotSelected) {
-                //CP_Settings_Stroke(CP_Color_Create(255, 0, 0, 255));  // Red border for Player 1 hover
-                //CP_Graphics_DrawRect(FleeButtonX, FleeButtonY, buttonWidth, buttonHeight);
-                //CP_Image_Draw(MrFlee, 1000, 150, 205, 205, 255);  // Redraw image when hovering
-                //CP_Image_Draw(Player1, 1100, 30, 100, 100, 255);
-                //CP_Image_Draw(MrFleeInfo, 400, 500, 600, 600, 255);
                 drawBorder();
                 if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
                     selectedPlayer1 = Selected;
                     characterSelectedPlayer1 = MrFlee1;  // Assign Flee (ID = 1) to Player 1
-                }
-            }
-            else if (selectedPlayer2 == NotSelected && characterSelectedPlayer1 != MrFlee1) {
-                CP_Settings_Stroke(CP_Color_Create(55, 141, 254, 255));  // Blue border for Player 2 hover
-                CP_Graphics_DrawRect(FleeButtonX, FleeButtonY, buttonWidth, buttonHeight);
-                CP_Image_Draw(MrFlee, 1000, 150, 205, 205, 255);  // Redraw image when hovering
-                CP_Image_Draw(Player2, 1100, 30, 100, 100, 255);
-                CP_Image_Draw(MrFleeInfo, 400, 500, 600, 600, 255);
-                if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-                    selectedPlayer2 = Selected;
-                    characterSelectedPlayer2 = MrFlee1;  // Assign Flee (ID = 1) to Player 2
                 }
             }
         }
@@ -156,9 +137,6 @@ void Character1_Update(void)
 
         if (characterSelectedPlayer1 == LabuMeow2) {
             CP_Settings_Stroke(CP_Color_Create(255, 0, 0, 255));  // Red border for Player 1's selected character
-        }
-        else if (characterSelectedPlayer2 == LabuMeow2) {
-            CP_Settings_Stroke(CP_Color_Create(55, 141, 254, 255));  // Blue border for Player 2's selected character
         }
         else {
             CP_Settings_Stroke(black);  // Default black border
@@ -179,17 +157,6 @@ void Character1_Update(void)
                     characterSelectedPlayer1 = LabuMeow2;  // Assign Labu (ID = 2) to Player 1
                 }
             }
-            else if (selectedPlayer2 == NotSelected && characterSelectedPlayer1 != LabuMeow2) {
-                CP_Settings_Stroke(CP_Color_Create(55, 141, 254, 255));  // Blue border for Player 2 hover
-                CP_Graphics_DrawRect(LabuButtonX, LabuButtonY, buttonWidth, buttonHeight);
-                CP_Image_Draw(LabuMeow, 1410, 150, 200, 200, 255);  // Redraw image when hovering
-                CP_Image_Draw(Player2, 1510, 30, 100, 100, 255);
-                CP_Image_Draw(LabuInfo, 400, 500, 600, 600, 255);
-                if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-                    selectedPlayer2 = Selected;
-                    characterSelectedPlayer2 = LabuMeow2;  // Assign Labu (ID = 2) to Player 2
-                }
-            }
         }
 
         // 3. HungryCube Button
@@ -198,9 +165,6 @@ void Character1_Update(void)
 
         if (characterSelectedPlayer1 == HungryCube3) {
             CP_Settings_Stroke(CP_Color_Create(255, 0, 0, 255));  // Red border for Player 1's selected character
-        }
-        else if (characterSelectedPlayer2 == HungryCube3) {
-            CP_Settings_Stroke(CP_Color_Create(55, 141, 254, 255));  // Blue border for Player 2's selected character
         }
         else {
             CP_Settings_Stroke(black);  // Default black border
@@ -221,17 +185,6 @@ void Character1_Update(void)
                     characterSelectedPlayer1 = HungryCube3;  // Assign HungryCube (ID = 3) to Player 1
                 }
             }
-            else if (selectedPlayer2 == NotSelected && characterSelectedPlayer1 != HungryCube3) {
-                CP_Settings_Stroke(CP_Color_Create(55, 141, 254, 255));  // Blue border for Player 2 hover
-                CP_Graphics_DrawRect(hungryButtonX, hungryButtonY, buttonWidth, buttonHeight);
-                CP_Image_Draw(HungryCube, 1200, 450, 150, 150, 255);  // Redraw image when hovering
-                CP_Image_Draw(Player2, 1300, 450, 100, 100, 255);
-                CP_Image_Draw(HungryInfo, 400, 500, 600, 600, 255);
-                if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-                    selectedPlayer2 = Selected;
-                    characterSelectedPlayer2 = HungryCube3;  // Assign HungryCube (ID = 3) to Player 2
-                }
-            }
         }
 
         // 4. Racoon Button
@@ -240,9 +193,6 @@ void Character1_Update(void)
 
         if (characterSelectedPlayer1 == Racoon4) {
             CP_Settings_Stroke(CP_Color_Create(255, 0, 0, 255));  // Red border for Player 1's selected character
-        }
-        else if (characterSelectedPlayer2 == Racoon4) {
-            CP_Settings_Stroke(CP_Color_Create(55, 141, 254, 255));  // Blue border for Player 2's selected character
         }
         else {
             CP_Settings_Stroke(black);  // Default black border
@@ -263,17 +213,6 @@ void Character1_Update(void)
                     characterSelectedPlayer1 = Racoon4;  // Assign Racoon (ID = 4) to Player 1
                 }
             }
-            else if (selectedPlayer2 == NotSelected && characterSelectedPlayer1 != Racoon4) {
-                CP_Settings_Stroke(CP_Color_Create(55, 141, 254, 255));  // Blue border for Player 2 hover
-                CP_Graphics_DrawRect(racoonButtonX, racoonButtonY, buttonWidth, buttonHeight);
-                CP_Image_Draw(Racoon, 1000, 750, 205, 205, 255);  // Redraw image when hovering
-                CP_Image_Draw(Player2, 1100, 750, 100, 100, 255);
-                CP_Image_Draw(RacoonInfo, 400, 500, 600, 600, 255);
-                if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-                    selectedPlayer2 = Selected;
-                    characterSelectedPlayer2 = Racoon4;  // Assign Racoon (ID = 4) to Player 2
-                }
-            }
         }
 
         // 5. HoneyBear Button
@@ -282,9 +221,6 @@ void Character1_Update(void)
 
         if (characterSelectedPlayer1 == HoneyBear5) {
             CP_Settings_Stroke(CP_Color_Create(255, 0, 0, 255));  // Red border for Player 1's selected character
-        }
-        else if (characterSelectedPlayer2 == HoneyBear5) {
-            CP_Settings_Stroke(CP_Color_Create(55, 141, 254, 255));  // Blue border for Player 2's selected character
         }
         else {
             CP_Settings_Stroke(black);  // Default black border
@@ -305,27 +241,13 @@ void Character1_Update(void)
                     characterSelectedPlayer1 = HoneyBear5;  // Assign HoneyBear (ID = 5) to Player 1
                 }
             }
-            else if (selectedPlayer2 == NotSelected && characterSelectedPlayer1 != HoneyBear5) {
-                CP_Settings_Stroke(CP_Color_Create(55, 141, 254, 255));  // Blue border for Player 2 hover
-                CP_Graphics_DrawRect(honeyButtonX, honeyButtonY, buttonWidth, buttonHeight);
-                CP_Image_Draw(HoneyBear, 1400, 750, 205, 205, 255);  // Redraw image when hovering
-                CP_Image_Draw(Player2, 1510, 760, 100, 100, 255);
-                CP_Image_Draw(HoneyInfo, 400, 500, 600, 600, 255);
-                if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT)) {
-                    selectedPlayer2 = Selected;
-                    characterSelectedPlayer2 = HoneyBear5;  // Assign HoneyBear (ID = 5) to Player 2
-                }
-            }
         }
 
         // Add text for Player 1 character selection
         CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
         CP_Font_Set(myFont);
         if (selectedPlayer1 == NotSelected) {
-            CP_Font_DrawText("Select your Character P1", 50, 100);
-        }
-        else {
-            CP_Font_DrawText("Select your Character P2", 50, 100);
+            CP_Font_DrawText("Select your Character!", 50, 100);
         }
 
 
@@ -336,14 +258,8 @@ void Character1_Update(void)
         if (characterSelectedPlayer1 == Racoon4) CP_Image_Draw(Player1, 1120, 755, 100, 100, 255);
         if (characterSelectedPlayer1 == HoneyBear5) CP_Image_Draw(Player1, 1510, 760, 100, 100, 255);
 
-        if (characterSelectedPlayer2 == MrFlee1) CP_Image_Draw(Player2, 1100, 30, 100, 100, 255);
-        if (characterSelectedPlayer2 == LabuMeow2) CP_Image_Draw(Player2, 1510, 30, 100, 100, 255);
-        if (characterSelectedPlayer2 == HungryCube3) CP_Image_Draw(Player2, 1300, 450, 100, 100, 255);
-        if (characterSelectedPlayer2 == Racoon4) CP_Image_Draw(Player2, 1120, 755, 100, 100, 255);
-        if (characterSelectedPlayer2 == HoneyBear5) CP_Image_Draw(Player2, 1510, 760, 100, 100, 255);
-
-        if (selectedPlayer1 == Selected && selectedPlayer2 == Selected) {
-            CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+        if (selectedPlayer1 == Selected) {
+            CP_Engine_SetNextGameState(Solo_Init, Solo_Update, Solo_Exit);
         }
     }
 }
