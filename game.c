@@ -48,6 +48,7 @@ float speedModTimer = 0.0f;
 float hungerSabotageTimer = 0.0f;
 float cubetimer = 0.0f;
 float immobilizationTimer = 0.0f; // Timer for immobilization duration
+float immobilizationTimer1 = 0.0f;
 const float immobilizationDuration = 2.0f;
 const float abilityDuration = 5.0f;
 const float abilityDuration2 = 2.0f;
@@ -158,24 +159,24 @@ void Game_Update(void)
 	}
 
 	if (player2hunger) {
-		immobilizationTimer += telapsed; // Increase the timer
+		immobilizationTimer1 += telapsed; // Increase the timer
 		CP_Image_Draw(nightcap, player1.x + 13, player1.y - 30, 120, 120, 255);
 		CP_Image_Draw(regburger, player1.x + 20, player1.y + 25, 25, 25, 255);
 		CP_Image_Draw(regburger, player1.x - 40, player1.y + 25, 25, 25, 255);
-		if (immobilizationTimer >= immobilizationDuration) {
+		if (immobilizationTimer1 >= immobilizationDuration) {
 			player2hunger = false; // Release Player 2
-			immobilizationTimer = 0.0f; // Reset timer
+			immobilizationTimer1 = 0.0f; // Reset timer
 			hspeed.x = hspeed.y;
 		}
 	}
 	if (player1hunger) {
-		immobilizationTimer += telapsed; // Increase the timer
+		immobilizationTimer1 += telapsed; // Increase the timer
 		CP_Image_Draw(nightcap, player2.x + 13, player2.y - 30, 120, 120, 255);
 		CP_Image_Draw(regburger, player2.x + 20, player2.y + 25, 25, 25, 255);
 		CP_Image_Draw(regburger, player2.x - 40, player2.y + 25, 25, 25, 255);
-		if (immobilizationTimer >= immobilizationDuration) {
+		if (immobilizationTimer1 >= immobilizationDuration) {
 			player1hunger = false; // Release Player 2
-			immobilizationTimer = 0.0f; // Reset timer
+			immobilizationTimer1 = 0.0f; // Reset timer
 			hspeed.y = hspeed.x;
 		}
 	}
@@ -321,7 +322,7 @@ void Game_Update(void)
 		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
 			hspeed.x /= 3;
 			player2hunger = true;
-			immobilizationTimer = 0.0f;
+			immobilizationTimer1 = 0.0f;
 		}
 	}
 
@@ -363,7 +364,7 @@ void Game_Update(void)
 		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
 			hspeed.y /= 3;
 			player1hunger = true;
-			immobilizationTimer = 0.0f;
+			immobilizationTimer1 = 0.0f;
 		}
 	}
 
