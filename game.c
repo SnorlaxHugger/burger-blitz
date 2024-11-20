@@ -24,8 +24,8 @@ CP_Image background;
 //circle diameter, radius, and speed
 float pDiameter = 140.0f, pRadius = 70.0f, pSpeed = 10.0f; //player
 
-int manaUsesP1 = 6;
-int manaUsesP2 = 6;
+int charges1 = 0;
+int charges2 = 0;
 bool player2Immobile = false; // Indicates if Player 2 is immobilized
 bool player1Immobile = false;
 
@@ -79,8 +79,8 @@ void Game_Init(void)
 
 
 	//colours
-	blue = CP_Color_Create(0, 100, 255, 160);
-	BGblue = CP_Color_Create(0, 0, 100, 140);
+	blue = CP_Color_Create(0, 100, 255, 160); //11, 0, 195, 180
+	BGblue = CP_Color_Create(0, 0, 100, 140); //69, 128, 254, 225
 	orange = CP_Color_Create(255, 116, 23, 150);
 	BGorange = CP_Color_Create(139, 64, 0, 140);
 	green = CP_Color_Create(0, 300, 50, 255);
@@ -128,7 +128,9 @@ void Game_Update(void)
 	float y = (float)CP_System_GetWindowHeight();
 	CP_Image_Draw(background, x / 2, y / 2, 1600.0f, 900.0f, 100);
 	CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 50));
-	//float chargeWidth = x * 6 / 50; //shit dont work
+	float manabar_width = x * 18 / 50;
+	float chargeWidth = manabar_width / 3;
+	float manawidth = chargeWidth / 3;
 
 
 	//speed and time things
@@ -282,7 +284,7 @@ void Game_Update(void)
 
 	if (characterSelectedPlayer1 == 1) {
 		CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
-		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+		if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 			player1Speed = pSpeed * 2.0;
 			player1SpeedDbl = true;
 			speedModTimer = 0.0f;
@@ -291,7 +293,7 @@ void Game_Update(void)
 	}
 	else if (characterSelectedPlayer1 == 2) {
 		CP_Image_Draw(labu, player1.x, player1.y, 100, 100, 255);
-		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+		if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 			hspeed.y *= 2;
 			player1SaboHunger = true;
 			hungerSabotageTimer = 0.0f;
@@ -299,7 +301,7 @@ void Game_Update(void)
 	}
 	else if (characterSelectedPlayer1 == 3) {
 		CP_Image_Draw(cube, player1.x, player1.y, 100, 100, 255);
-		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+		if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 			HungryCubeAbility = 1;  // Activate the ability
 			spawnBurgersAroundCube(player1.x, player1.y, HungryCubeAbility);  // Spawn 6 burgers around the cube
 			HungryCubeAbility = 0;
@@ -310,14 +312,14 @@ void Game_Update(void)
 	}
 	else if (characterSelectedPlayer1 == 4) {
 		CP_Image_Draw(racoon, player1.x, player1.y, 100, 100, 255);
-		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+		if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 			player2Immobile = true; // Immobilize Player 2
 			immobilizationTimer = 0.0f;
 		}
 	}
 	else if (characterSelectedPlayer1 == 5) {
 		CP_Image_Draw(honey, player1.x, player1.y, 100, 100, 255);
-		if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
+		if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 			hspeed.x /= 3;
 			player2hunger = true;
 			immobilizationTimer1 = 0.0f;
@@ -326,7 +328,7 @@ void Game_Update(void)
 
 	if (characterSelectedPlayer2 == 1) {
 		CP_Image_Draw(flee, player2.x, player2.y, 100, 100, 255);
-		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && charges2 > 0) {
 			player2Speed = pSpeed * 2.0;
 			player2SpeedDbl = true;
 			speedModTimer = 0.0f;
@@ -334,7 +336,7 @@ void Game_Update(void)
 	}
 	else if (characterSelectedPlayer2 == 2) {
 		CP_Image_Draw(labu, player2.x, player2.y, 100, 100, 255);
-		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && charges2 > 0) {
 			hspeed.x *= 2;
 			player2SaboHunger = true;
 			hungerSabotageTimer = 0.0f;
@@ -342,7 +344,7 @@ void Game_Update(void)
 	}
 	else if (characterSelectedPlayer2 == 3) {
 		CP_Image_Draw(cube, player2.x, player2.y, 100, 100, 255);
-		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && charges2 > 0) {
 			HungryCubeAbility = 1;  // Activate the ability
 			spawnBurgersAroundCube(player2.x, player2.y, HungryCubeAbility);  // Spawn 6 burgers around the cube
 			HungryCubeAbility = 0;
@@ -353,14 +355,14 @@ void Game_Update(void)
 	}
 	else if (characterSelectedPlayer2 == 4) {
 		CP_Image_Draw(racoon, player2.x, player2.y, 100, 100, 255);
-		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && charges2 > 0) {
 			player1Immobile = true; // Immobilize Player 2
 			immobilizationTimer = 0.0f;
 		}
 	}
 	else if (characterSelectedPlayer2 == 5) {
 		CP_Image_Draw(honey, player2.x, player2.y, 100, 100, 255);
-		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
+		if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && charges2 > 0) {
 			hspeed.y /= 3;
 			player1hunger = true;
 			immobilizationTimer1 = 0.0f;
@@ -442,75 +444,100 @@ void Game_Update(void)
 	}
 
 
-	//burger eating checking effects and stuff
+	// Burger eating checking effects and stuff
 	for (int i = 0; i < MAX_BURGERS; i++) {
 		if (burgers[i].exists) {
-			if (burgerEaten(player1.x, player1.y, pRadius) == 0) {
+			int result1 = burgerEaten(player1.x, player1.y, pRadius);
+			if (result1 == 0) {
 				if (hbar.x < x * 38 / 100) {
-					hbar.x += x / 50; // burgers[i].hunger;
-				}
-				if (mbar.x < x * 18 / 50) {
-					mbar.x += x * 2 / 50;
+					hbar.x += x / 50;
+					if (hbar.x + x / 50 > x * 38 / 100) {
+						hbar.x = x * 38 / 100;
+					}
 				}
 				player1Score++;
+				if (mbar.x < manabar_width) {
+					mbar.x += manawidth;
+					if (mbar.x == chargeWidth) {
+						charges1++;
+					}
+				}
 			}
-			else if (burgerEaten(player1.x, player1.y, pRadius) == -1) {
-				//rotten burger wtv wtv code
+			else if (result1 == -1) {
+				hbar.x -= 50.0f;
 			}
-			else if (burgerEaten(player1.x, player1.y, pRadius) == 1) {
+			else if (result1 == 1) {
 				hspeed.x /= 2;
 			}
 
-
-			else if (burgers[i].exists && burgerEaten(player2.x, player2.y, pRadius) == 0) {
+			int result2 = burgerEaten(player2.x, player2.y, pRadius);
+			if (result2 == 0) {
 				if (hbar.y < x * 38 / 100) {
-					hbar.y += x / 50; // burgers[i].hunger;
-				}
-				if (mbar.y < x * 18 / 50) {
-					mbar.y += x * 2 / 50;
+					hbar.y += x / 50;
+					if (hbar.y + x / 50 > x * 38 / 100) {
+						hbar.y = x * 38 / 100;
+					}
 				}
 				player2Score++;
+				if (mbar.y < manabar_width) {
+					mbar.y += manawidth;
+					if (mbar.y == chargeWidth) {
+						charges2++;
+					}
+				}
 			}
-			else if (burgerEaten(player2.x, player2.y, pRadius) == -1) {
-				//rotten burger wtv wtv code
+			else if (result2 == -1) {
+				hbar.y -= 50.0f;
 			}
-			else if (burgerEaten(player2.x, player2.y, pRadius) == 1) {
+			else if (result2 == 1) {
 				hspeed.y /= 2;
 			}
 		}
 	}
 
 
+
 	//HUNGER BAR THINGS, issue the bar can exceed the limit
 
-	CP_Vector hungerbar1, hungerbar2, hungerbarsize;
-	hungerbar1 = CP_Vector_Set(x * 5 / 50, y / 20);
-	hungerbarsize = CP_Vector_Set(x * 39 / 100, y / 20);
-	hungerbar2 = CP_Vector_Set(x * 45 / 50, y / 20);
 	CP_Settings_Stroke(BGorange);
 	CP_Settings_Fill(BGorange);
-	CP_Graphics_DrawRect(hungerbar1.x, hungerbar1.y, hungerbarsize.x, hungerbarsize.y); //P1
-	CP_Graphics_DrawRect(hungerbar2.x, hungerbar2.y, -hungerbarsize.x, hungerbarsize.y); //P2
+	CP_Graphics_DrawRect(x * 5 / 50, y / 20, x * 39 / 100, y / 20); //P1
+	CP_Graphics_DrawRect(x * 45 / 50, y / 20, -x * 39 / 100, y / 20); //P2
 	CP_Settings_Fill(orange);//dynamic
-	CP_Graphics_DrawRect(hungerbar1.x, hungerbar1.y, hbar.x, hungerbarsize.y); //P1
-	CP_Graphics_DrawRect(hungerbar2.x, hungerbar2.y, -hbar.y, hungerbarsize.y); //P2
+	CP_Graphics_DrawRect(x * 5 / 50, y / 20, hbar.x, y / 20); //P1
+	CP_Graphics_DrawRect(x * 45 / 50, y / 20, -hbar.y, y / 20); //P2
 
 	//mana bar things
-	double manabar_width = x * 18 / 50;
+	CP_Settings_Fill(BGblue);
+	CP_Graphics_DrawRect(x * 5 / 50, y*2 / 20, chargeWidth, y / 40); //P1
+	CP_Graphics_DrawRect(x * 5 / 50 + chargeWidth, y*2 / 20, chargeWidth, y / 40); //P1
+	CP_Graphics_DrawRect(x * 5 / 50 + 2 * chargeWidth, y*2 / 20, chargeWidth, y / 40); //P1
+	CP_Graphics_DrawRect(x * 45 / 50, y*2 / 20, -chargeWidth, y / 40); //P2
+	CP_Graphics_DrawRect(x * 45 / 50 - chargeWidth, y*2 / 20, -chargeWidth, y / 40); //P2
+	CP_Graphics_DrawRect(x * 45 / 50 - 2 * chargeWidth, y*2 / 20, -chargeWidth, y / 40); //P2
+	CP_Settings_Fill(blue); //dynamic
+	CP_Graphics_DrawRect(x * 5 / 50, y*2 / 20, mbar.x, y / 40);
+	CP_Graphics_DrawRect(x * 45 / 50, y*2 / 20, -mbar.y, y / 40);
+
+	
+
+
+	if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
+		charges1--; // Use up one mana section
+		mbar.x -= chargeWidth;
+	}
+
+	if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && charges2 > 0) {
+		charges2--; // Use up one mana section
+		mbar.y -= chargeWidth;
+	}
+
+
+	/*
 	int manaSections = 6;
 	float manaSectionWidth = manabar_width / manaSections;
 	float remainingManaWidthP1 = manaUsesP1 * manaSectionWidth / 3; // Remaining width for Player 1
 	float remainingManaWidthP2 = manaUsesP2 * manaSectionWidth / 3; // Remaining width for Player 2
-
-	// Check if 'E' key is pressed for Player 1
-	if (CP_Input_KeyTriggered(KEY_E) && manaUsesP1 > 0) {
-		manaUsesP1--; // Use up one mana section
-	}
-
-	// Check if 'Right Shift' key is pressed for Player 2
-	if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && manaUsesP2 > 0) {
-		manaUsesP2--; // Use up one mana section
-	}
 
 	CP_Settings_Fill(CP_Color_Create(69, 128, 254, 225));
 	for (int i = 0; i < manaSections; i++) {
@@ -533,20 +560,21 @@ void Game_Update(void)
 		}
 		CP_Graphics_DrawRect(hungerbar2.x - i * manaSectionWidth, y / 10, -manaSectionWidth + 2, y / 40);
 	}
+	*/
 	//game ending condition
 	if (hbar.x < 0 || hbar.y < 0) {
 		CP_Sound_StopGroup(CP_SOUND_GROUP_4);
 		CP_Engine_SetNextGameState(End_Init, End_Update, End_Exit);
-		manaUsesP1 = 6; // Reset to 6 when game ends
-		manaUsesP2 = 6;
+		charges1 = 0;
+		charges2 = 0;
 	}
 
 	//dont touch
 	if (CP_Input_KeyDown(KEY_Q)) // allows a key to be an input 
 	{
 		CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit); //go back to main menu
-		manaUsesP1 = 6; // Reset to 6 when game ends
-		manaUsesP2 = 6;
+		charges1 = 0;
+		charges2 = 0;
 	}
 
 }
