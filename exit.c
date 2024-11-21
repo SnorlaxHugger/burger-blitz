@@ -4,6 +4,7 @@
 #include "game.h"
 #include <stdio.h>
 #include "characterSelect_1p.h"
+#include "countdown.h"
 
 CP_Font myFont;
 float textSize;
@@ -44,32 +45,32 @@ void End_Update(void)
 
     CP_Vector mainmenu, replay, homeloc, replayloc;
     mainmenu = CP_Vector_Set(900.0f, 675.0f);
-    homeloc = CP_Vector_Set(mainmenu.x + 30, mainmenu.y + 40);
 
     CP_Settings_Fill(CP_Color_Create(253, 135, 19, 255));
     CP_Graphics_DrawCircle(mainmenu.x, mainmenu.y, 150.0f);
     CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
     CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
-    CP_Image_Draw(home, homeloc.x, homeloc.y, 400.0f, 300.0f, 255);
+    CP_Image_Draw(home, mainmenu.x, mainmenu.y, 100.0f, 100.0f, 255);
 
     replay = CP_Vector_Set(650.0f, 675.0f);
-    replayloc = CP_Vector_Set(replay.x - 80, replay.y - 60);
 
     CP_Settings_Fill(CP_Color_Create(253, 135, 19, 255));
     CP_Graphics_DrawCircle(replay.x, replay.y, 150.0f);
     CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));
     CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
-    CP_Image_Draw(replayimage, replayloc.x, replayloc.y, 700.0f, 650.0f, 255);
+    CP_Image_Draw(replayimage, replay.x, replay.y, 100.0f, 100.0f, 255);
 
     char scoreText1[100];
-    char scoreText2[100];
-    sprintf_s(scoreText1, sizeof(scoreText1), "Player 1 burgers: %d", player1Score);
-    sprintf_s(scoreText2, sizeof(scoreText2), "Player 2 burgers: %d", player2Score);
+    char timeText[100];
+    CP_Settings_TextSize(60.0f);
+    sprintf_s(scoreText1, sizeof(scoreText1), "Time Survived:");
+    CP_Settings_TextSize(200.0f);
+    sprintf_s(timeText, sizeof(timeText), "%02d:%02d:%03d", mins, secs, ms);
 
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 
     CP_Font_DrawText(scoreText1, 400, 400);
-    CP_Font_DrawText(scoreText2, 400, 500);
+    CP_Font_DrawText(timeText, 400, 600);
     CP_Font_DrawText("WINNER", 910, 300);
     CP_Vector imageloc;
     imageloc = CP_Vector_Set(1000.0f, 450.0f);
@@ -112,7 +113,15 @@ void End_Update(void)
     float mouseX = CP_Input_GetMouseX();
     float mouseY = CP_Input_GetMouseY();
 
-
+    /* i wanted to make something where if you hover over the character image, the respective stats show up.
+    * the code for that is done alr. j need formatting
+    if (IsAreaClicked(honeyButtonX, honeyButtonY, buttonWidth, buttonHeight, mouseX, mouseY) == 1) {
+        if (selectedPlayer1 == NotSelected) {
+            CP_Settings_Stroke(CP_Color_Create(255, 0, 0, 255));  // Red border for Player 1 hover
+            CP_Graphics_DrawRect(honeyButtonX, honeyButtonY, buttonWidth, buttonHeight);
+        }
+    }
+    */
     if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT))
     {
 
@@ -122,7 +131,7 @@ void End_Update(void)
         }
         else if (IsAreaClicked(replay.x, replay.y, 300, 200, mouseX, mouseY))
         {
-            CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+            CP_Engine_SetNextGameState(Countdown_Init, Countdown_Update, Countdown_Exit);
         }
     }
     else

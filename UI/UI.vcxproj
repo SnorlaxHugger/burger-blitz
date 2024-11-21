@@ -113,6 +113,7 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClCompile Include="..\mainmenu.c" />
     <ClCompile Include="..\mode.c" />
     <ClCompile Include="..\solo.c" />
+    <ClCompile Include="..\soloExit.c" />
     <ClCompile Include="..\utils.c" />
   </ItemGroup>
   <ItemGroup>
@@ -128,6 +129,7 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClInclude Include="..\mode.h" />
     <ClInclude Include="..\shared.h" />
     <ClInclude Include="..\solo.h" />
+    <ClInclude Include="..\soloExit.h" />
     <ClInclude Include="..\utils.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

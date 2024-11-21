@@ -6,5 +6,9 @@ void Solo_Update(void);
 
 void Solo_Exit(void);
 
-extern int player1Score;
-extern int player2Score;
+extern int Tscore;
+extern int regScore;
+extern int rotScore;
+extern int goldScore;
+extern int aScore;
+extern float telapsed;

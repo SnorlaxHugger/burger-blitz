@@ -1,7 +1,7 @@
 #include<cprocessing.h>
 #include"mainmenu.h"
 #include"burgers.h"
-#include"exit.h"
+#include"soloExit.h"
 #include "utils.h"
 #include "characterSelect_1p.h"
 #include "characterSelect_2p.h"
@@ -15,7 +15,7 @@
 CP_Image flee, labu, cube, racoon, honey;
 CP_Image chains, wind, regburger, nightcap, angry1, angry2, activate, tornado,sparkles;
 CP_Vector player1, bar, speed;
-CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear, white;
+CP_Color blue, BGblue, orange, BGorange, green, red, yellow, grey, black, clear, trans, white;
 CP_Image background;
 
 //blue n orange for mana n hunger
@@ -24,7 +24,8 @@ CP_Image background;
 //monochrome for admin stuff
 
 CP_Sound GameMusic;
-int score, charges1;
+int Tscore, regScore, rotScore, goldScore, aScore, charges1;
+float telapsed;
 
 void Solo_Init(void)
 {
@@ -35,8 +36,13 @@ void Solo_Init(void)
 	bar.y = 0; //mana bar
 	speed.x = 10.0f; //hungerbar decrease speed (for p1) or hspeed
 	speed.y = 10.0f; //player speed
-	score = 0;
+	Tscore=0;
+	regScore=0;
+	rotScore=0;
+	goldScore=0;
+	aScore=0;
 	charges1 = 0;
+	telapsed = 0.0f;
 
 	//colours
 	blue = CP_Color_Create(0, 100, 255, 160); //11, 0, 195, 180
@@ -49,6 +55,7 @@ void Solo_Init(void)
 	grey = CP_Color_Create(200, 200, 200, 255);
 	black = CP_Color_Create(0, 0, 0, 255);
 	clear = CP_Color_Create(0, 0, 0, 0);
+	trans = CP_Color_Create(100, 100, 100, 100);
 	white = CP_Color_Create(255, 255, 255, 255);
 
 	//load the charaters
@@ -69,6 +76,7 @@ void Solo_Init(void)
 	sparkles = CP_Image_Load("./Assets/sparkles.png");
 
 	GameMusic = CP_Sound_Load("./Assets/possibleMusic.mp3");
+	songPlayed = 0;
 
 
 	initBurgers();
@@ -96,7 +104,7 @@ void Solo_Update(void)
 
 
 	//speed and time things
-	float telapsed = CP_System_GetDt();
+	telapsed = CP_System_GetDt();
 	speed.x += 5.0f * telapsed;  // increase speed as game progresses
 	bar.x -= speed.x * telapsed;
 
@@ -178,6 +186,26 @@ void Solo_Update(void)
 	CP_Settings_Stroke(red);
 	CP_Settings_Fill(clear);
 	CP_Graphics_DrawCircle(player1.x, player1.y, pDiameter);
+	//circle around player 1, around bars
+	CP_Settings_Fill(clear);
+	CP_Graphics_DrawCircle(100.0f, 80.0f, pDiameter);
+	if (characterSelectedPlayer1 == 1) {
+		CP_Image_Draw(flee, 100.0f, 80.0f, 100, 100, 230);
+
+	}
+	else if (characterSelectedPlayer1 == 2) {
+		CP_Image_Draw(labu, 100.0f, 80.0f, 100, 100, 230);
+	}
+
+	else if (characterSelectedPlayer1 == 3) {
+		CP_Image_Draw(cube, 100.0f, 80.0f, 100, 100, 230);
+	}
+	else if (characterSelectedPlayer1 == 4) {
+		CP_Image_Draw(racoon, 100.0f, 80.0f, 100, 100, 230);
+	}
+	else if (characterSelectedPlayer1 == 5) {
+		CP_Image_Draw(honey, 100.0f, 80.0f, 100, 100, 230);
+	}
 
 	if (characterSelectedPlayer1 == 1) {
 		CP_Image_Draw(flee, player1.x, player1.y, 100, 100, 255);
@@ -268,13 +296,13 @@ void Solo_Update(void)
 		if (burgers[i].exists) {
 			int result1 = burgerEaten(player1.x, player1.y, pRadius);
 			if (result1 == 0) {
-				if (bar.x < x * 38 / 100) {
+				if (bar.x < x * 80 / 100) {
 					bar.x += x / 40;
 					if (bar.x + x / 40 > x * 80 / 100) {
-						bar.x = x * 38 / 100;
+						bar.x = x * 80 / 100;
 					}
 				}
-				player1Score++;
+				regScore+=2;
 				player1eat = true;
 				if (bar.y < manabar_width) {
 					bar.y += manawidth;
@@ -285,9 +313,11 @@ void Solo_Update(void)
 			}
 			else if (result1 == -1) {
 				bar.x -= x/60;
+				rotScore++;
 			}
 			else if (result1 == 1) {
 				speed.x /= 2;
+				goldScore += 5;
 			}
 		}
 	}
@@ -311,40 +341,17 @@ void Solo_Update(void)
 	CP_Settings_Fill(blue); //dynamic
 	CP_Graphics_DrawRect(x * 5 / 50, y*2 / 20, bar.y, y / 40);
 
-	
-
-
+	//ability use things
 	if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 		charges1--; // Use up one mana section
 		bar.y -= chargeWidth;
-	}
-
-	CP_Settings_Stroke(black);
-	CP_Settings_Fill(white);
-	CP_Graphics_DrawCircle(100.0f, 80.0f, pDiameter);
-
-	if (characterSelectedPlayer1 == 1) {
-		CP_Image_Draw(flee, 100.0f, 80.0f, 100, 100, 255);
-
-	}
-	else if (characterSelectedPlayer1 == 2) {
-		CP_Image_Draw(labu, 100.0f, 80.0f, 100, 100, 255);
-		}
-	
-	else if (characterSelectedPlayer1 == 3) {
-		CP_Image_Draw(cube, 100.0f, 80.0f, 100, 100, 255);
-	}
-	else if (characterSelectedPlayer1 == 4) {
-		CP_Image_Draw(racoon, 100.0f, 80.0f, 100, 100, 255);
-	}
-	else if (characterSelectedPlayer1 == 5) {
-		CP_Image_Draw(honey, 100.0f, 80.0f, 100, 100, 255);
+		aScore++;
 	}
 
 	//game ending condition
 	if (bar.x < 0) {
 		CP_Sound_StopGroup(CP_SOUND_GROUP_4);
-		CP_Engine_SetNextGameState(End_Init, End_Update, End_Exit);
+		CP_Engine_SetNextGameState(soloExit_Init, soloExit_Update, soloExit_Exit);
 		charges1 = 0;
 	}
 
@@ -354,7 +361,7 @@ void Solo_Update(void)
 		CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit); //go back to main menu
 		charges1 = 0;
 	}
-
+	Tscore = regScore + goldScore - rotScore;
 }
 
 void Solo_Exit(void)

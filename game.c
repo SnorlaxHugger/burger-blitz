@@ -45,7 +45,8 @@ bool player2cubeA = false;
 
 bool player1eat = false; // sprite for burger eaten
 bool player2eat = false;
-bool songPlayed;
+
+bool songPlayed = false;
 
 int HungryCubeAbility = 0;
 
@@ -59,8 +60,9 @@ const float immobilizationDuration = 2.0f;
 const float abilityDuration = 5.0f;
 const float abilityDuration2 = 2.0f;
 const float eatduration = 0.5f;
-int player1Score = 0;
-int player2Score = 0;
+int regScore1, rotScore1, goldScore1, aScore1;
+int regScore2, rotScore2, goldScore2, aScore2;
+int mins, secs, ms;
 float player1Speed;
 float player2Speed;
 
@@ -79,11 +81,19 @@ void Game_Init(void)
 	hspeed.y = 10.0f;
 	mbar.x = 0; //p1 mana bar
 	mbar.y = 0;
-	player1Score = 0;
-	player2Score = 0;
+	regScore1 = 0;
+	rotScore1 = 0; 
+	goldScore1 = 0;
+	aScore1 = 0;
+	regScore2 = 0;
+	rotScore2 = 0;
+	goldScore2 = 0;
+	aScore2 = 0;
 	player1Speed = pSpeed;
 	player2Speed = pSpeed;
-
+	mins = 0;
+	secs = 0;
+	ms = 0;
 
 	//colours
 	blue = CP_Color_Create(0, 100, 255, 160); //11, 0, 195, 180
@@ -116,7 +126,7 @@ void Game_Init(void)
 	sparkles = CP_Image_Load("./Assets/sparkles.png");
 
 	GameMusic = CP_Sound_Load("./Assets/possibleMusic.mp3");
-	songPlayed = false;
+	songPlayed = 0;
 
 
 	initBurgers();
@@ -307,6 +317,8 @@ void Game_Update(void)
 	CP_Settings_Stroke(red);
 	CP_Settings_Fill(clear);
 	CP_Graphics_DrawCircle(player.x, player.y, pDiameter);
+	CP_Settings_Fill(clear);
+	CP_Graphics_DrawCircle(100.0f, 80.0f, pDiameter);
 
 	if (characterSelectedPlayer1 == 1) {
 		CP_Image_Draw(flee, player.x, player.y, 100, 100, 255);
@@ -405,6 +417,8 @@ void Game_Update(void)
 	CP_Settings_Stroke(yellow);
 	CP_Settings_Fill(clear);
 	CP_Graphics_DrawCircle(player2.x, player2.y, pDiameter);
+	CP_Settings_Fill(clear);
+	CP_Graphics_DrawCircle(1500.0f, 80.0f, pDiameter);
 
 
 
@@ -496,8 +510,9 @@ void Game_Update(void)
 					if (hbar.x + x / 50 > x * 38 / 100) {
 						hbar.x = x * 38 / 100;
 					}
+					regScore1++;
 				}
-				player1Score++;
+				//player1Score++;
 				player1eat = true;
 				if (mbar.x < manabar_width) {
 					mbar.x += manawidth;
@@ -508,9 +523,11 @@ void Game_Update(void)
 			}
 			else if (result1 == -1) {
 				hbar.x -= 50.0f;
+				rotScore1++;
 			}
 			else if (result1 == 1) {
 				hspeed.x /= 2;
+				goldScore1++;
 			}
 
 			int result2 = burgerEaten(player2.x, player2.y, pRadius);
@@ -521,7 +538,7 @@ void Game_Update(void)
 						hbar.y = x * 38 / 100;
 					}
 				}
-				player2Score++;
+				//player2Score++;
 				player2eat = true;
 				if (mbar.y < manabar_width) {
 					mbar.y += manawidth;
@@ -529,12 +546,15 @@ void Game_Update(void)
 						charges2++;
 					}
 				}
+				regScore2++;
 			}
 			else if (result2 == -1) {
 				hbar.y -= 50.0f;
+				rotScore2++;
 			}
 			else if (result2 == 1) {
 				hspeed.y /= 2;
+				goldScore2++;
 			}
 		}
 	}
@@ -569,49 +589,14 @@ void Game_Update(void)
 	if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 		charges1--; // Use up one mana section
 		mbar.x -= chargeWidth;
+		aScore1++;
 	}
 
 	if (CP_Input_KeyTriggered(KEY_RIGHT_SHIFT) && charges2 > 0) {
 		charges2--; // Use up one mana section
 		mbar.y -= chargeWidth;
+		aScore2++;
 	}
-
-
-	/*
-	int manaSections = 6;
-	float manaSectionWidth = manabar_width / manaSections;
-	float remainingManaWidthP1 = manaUsesP1 * manaSectionWidth / 3; // Remaining width for Player 1
-	float remainingManaWidthP2 = manaUsesP2 * manaSectionWidth / 3; // Remaining width for Player 2
-
-	CP_Settings_Fill(CP_Color_Create(69, 128, 254, 225));
-	for (int i = 0; i < manaSections; i++) {
-		if (i < manaUsesP1) {
-			CP_Settings_Fill(CP_Color_Create(11, 0, 195, 180)); // Filled section color
-		}
-		else {
-			CP_Settings_Fill(CP_Color_Create(69, 128, 254, 225)); // Empty section color
-		}
-		CP_Graphics_DrawRect(hungerbar1.x + i * manaSectionWidth, y / 10, manaSectionWidth - 2, y / 40);
-	}
-
-	// Draw mana bar for Player 2
-	for (int i = 0; i < manaSections; i++) {
-		if (i < manaUsesP2) {
-			CP_Settings_Fill(CP_Color_Create(11, 0, 195, 180)); // Filled section color
-		}
-		else {
-			CP_Settings_Fill(CP_Color_Create(69, 128, 254, 225)); // Empty section color
-		}
-		CP_Graphics_DrawRect(hungerbar2.x - i * manaSectionWidth, y / 10, -manaSectionWidth + 2, y / 40);
-	}
-	*/
-	CP_Settings_Stroke(black);
-	CP_Settings_Fill(white);
-	CP_Graphics_DrawCircle(100.0f, 80.0f, pDiameter);
-
-	CP_Settings_Stroke(black);
-	CP_Settings_Fill(white);
-	CP_Graphics_DrawCircle(1500.0f, 80.0f, pDiameter);
 
 	if (characterSelectedPlayer1 == 1) {
 		CP_Image_Draw(flee, 100.0f, 80.0f, 100, 100, 255);
@@ -662,7 +647,9 @@ void Game_Update(void)
 		charges1 = 0;
 		charges2 = 0;
 	}
-
+	mins = (int)telapsed / 60;
+	secs = (int)telapsed % 60;
+	ms = (int)(telapsed - (int)telapsed * 1000);
 }
 
 void Game_Exit(void)
