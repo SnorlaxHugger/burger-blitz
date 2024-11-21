@@ -308,10 +308,6 @@ void Game_Update(void)
 				player.x -= player1Speed;
 			}
 		}
-		if (CP_Input_KeyDown(KEY_E) && mbar.x >= x * 18 / 50) {
-			mbar.x = 0;
-			//ability(character[i]);
-		}
 	}
 
 	//circle around player 1
@@ -453,10 +449,6 @@ void Game_Update(void)
 				player2.x -= player2Speed;
 			}
 		}
-		if (CP_Input_KeyDown(KEY_RIGHT_SHIFT) && mbar.y >= x * 18 / 50) {//if mana more than or equal to 1 charge
-			mbar.y = 0;
-			//ability(character[i]);
-		}
 	}
 
 	// for labu ability sprite
@@ -506,21 +498,18 @@ void Game_Update(void)
 		if (burgers[i].exists) {
 			int result1 = burgerEaten(player.x, player.y, pRadius);
 			if (result1 == 0) {
+				player1eat = true;
 				if (hbar.x < x * 38 / 100) {
 					hbar.x += x / 50;
 					if (hbar.x + x / 50 > x * 38 / 100) {
 						hbar.x = x * 38 / 100;
 					}
-					regScore1++;
 				}
-				//player1Score++;
-				player1eat = true;
 				if (mbar.x < manabar_width) {
 					mbar.x += manawidth;
-					if (mbar.x == chargeWidth) {
-						charges1++;
-					}
+					charges1 = mbar.x / chargeWidth;
 				}
+				regScore1++;
 			}
 			else if (result1 == -1) {
 				hbar.x -= 50.0f;
@@ -533,19 +522,16 @@ void Game_Update(void)
 
 			int result2 = burgerEaten(player2.x, player2.y, pRadius);
 			if (result2 == 0) {
+				player2eat = true;
 				if (hbar.y < x * 38 / 100) {
 					hbar.y += x / 50;
 					if (hbar.y + x / 50 > x * 38 / 100) {
 						hbar.y = x * 38 / 100;
 					}
 				}
-				//player2Score++;
-				player2eat = true;
 				if (mbar.y < manabar_width) {
 					mbar.y += manawidth;
-					if (mbar.y == chargeWidth) {
-						charges2++;
-					}
+					charges2 = mbar.y / chargeWidth;
 				}
 				regScore2++;
 			}
@@ -648,8 +634,8 @@ void Game_Update(void)
 		charges1 = 0;
 		charges2 = 0;
 	}
-	Tscore1 = regScore1 + goldScore1 - rotScore1;
-	Tscore2 = regScore2 + goldScore2 - rotScore2;
+	Tscore1 = rotScore1 * 2 + regScore1 - goldScore1 * 5;
+	Tscore2 = rotScore2 * 2 + regScore2 - goldScore2 * 5;
 }
 
 void Game_Exit(void)

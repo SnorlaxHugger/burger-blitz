@@ -34,7 +34,7 @@ void Solo_Init(void)
 	player1.x = (float)CP_System_GetWindowWidth() / 2; //might change this to spawn charaters randomly
 	player1.y = (float)CP_System_GetWindowHeight() / 2;
 	bar.x = (float)CP_System_GetWindowWidth() * 80 / 100; //hunger bar
-	bar.y = 0; //mana bar
+	bar.y = 0.0f; //mana bar
 	speed.x = 10.0f; //hungerbar decrease speed (for p1) or hspeed
 	speed.y = 10.0f; //player speed
 	charges1 = 0;
@@ -99,8 +99,8 @@ void Solo_Update(void)
 	CP_Image_Draw(background, x / 2, y / 2, 1600.0f, 900.0f, 100);
 	CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 50));
 	float manabar_width = x*38/50;
-	float chargeWidth = manabar_width / 6;
-	float manawidth = chargeWidth / 5;
+	float chargeWidth = manabar_width / 6; //players can hold up to 6 charges
+	float manawidth = chargeWidth / 5; //5 burgers give 1 charge
 
 
 	//speed and time things
@@ -307,9 +307,11 @@ void Solo_Update(void)
 				regScore++;
 				player1eat = true;
 				if (bar.y < manabar_width) {
+					charges1 = bar.y / chargeWidth;
 					bar.y += manawidth;
-					if (bar.y == chargeWidth) {
-					}
+				}
+				else {
+					bar.y = manabar_width;
 				}
 			}
 			else if (result1 == -1) {
@@ -329,15 +331,15 @@ void Solo_Update(void)
 
 	CP_Settings_Stroke(BGorange);
 	CP_Settings_Fill(BGorange);
-	CP_Graphics_DrawRect(x * 5 / 50, y / 20, x * 80 / 100, y / 20); //P1
+	CP_Graphics_DrawRect(x * 5 / 50, y / 20, x * 80 / 100, y / 20);
 	CP_Settings_Fill(orange);//dynamic
-	CP_Graphics_DrawRect(x * 5 / 50, y / 20, bar.x, y / 20); //P1
+	CP_Graphics_DrawRect(x * 5 / 50, y / 20, bar.x, y / 20);
 
 
 	//mana bar things
 	CP_Settings_Fill(BGblue);
 	for (int i = 0; i < 6; i++) {
-		CP_Graphics_DrawRect(x * 5 / 50 + i * chargeWidth, y * 2 / 20, chargeWidth, y / 40); // P1
+		CP_Graphics_DrawRect(x * 5 / 50 + i * chargeWidth, y * 2 / 20, chargeWidth, y / 40);
 	}
 	CP_Settings_Fill(blue); //dynamic
 	CP_Graphics_DrawRect(x * 5 / 50, y*2 / 20, bar.y, y / 40);
@@ -353,6 +355,7 @@ void Solo_Update(void)
 	if (bar.x < 0) {
 		CP_Sound_StopGroup(CP_SOUND_GROUP_4);
 		CP_Engine_SetNextGameState(soloExit_Init, soloExit_Update, soloExit_Exit);
+		charges1 = 0;
 	}
 
 	//dont touch

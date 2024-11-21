@@ -51,6 +51,7 @@ void soloExit_Update(void)
 
     CP_Vector mainmenu, replay;
     mainmenu = CP_Vector_Set(80.0f, 820.0f);
+    CP_Settings_TextSize(60.0f);
 
     CP_Settings_Fill(CP_Color_Create(253, 135, 19, 255));
     CP_Graphics_DrawCircle(mainmenu.x, mainmenu.y, 150.0f);
@@ -65,39 +66,39 @@ void soloExit_Update(void)
     CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
     CP_Image_Draw(replayimage, replay.x, replay.y, 100.0f, 100.0f, 255);
 
-    char scoreText2[100];
-    char scoreText3[100];
-    char scoreText4[100];
-    char scoreText5[100];
+    char reg[100];
+    char rot[100];
+    char gold[100];
+    char use[100];
 
-    sprintf_s(scoreText2, sizeof(scoreText2), "Regular Burgers Collected: %d", regScore/2);
-    sprintf_s(scoreText3, sizeof(scoreText3), "Rotten Burgers Collected: %d", rotScore);
-    sprintf_s(scoreText4, sizeof(scoreText4), "Golden Burgers Collected: %d", goldScore/5);
-    sprintf_s(scoreText5, sizeof(scoreText5), "Ability activated %d times.", aScore);
+    sprintf_s(reg, sizeof(reg), "Regular Burgers: %d", regScore);
+    sprintf_s(rot, sizeof(rot), "Rotten Burgers: %d", rotScore);
+    sprintf_s(gold, sizeof(gold), "Golden Burgers: %d", goldScore);
+    sprintf_s(use, sizeof(use), "Ability was activated %d times.", aScore);
 
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
 
-    CP_Font_DrawText(scoreText2, 220, 450);
-    CP_Font_DrawText(scoreText3, 220, 510);
-    CP_Font_DrawText(scoreText4, 220, 570); 
-    CP_Font_DrawText(scoreText5, 220, 630);
+    CP_Font_DrawText(reg, 220, 450);
+    CP_Font_DrawText(rot, 220, 510);
+    CP_Font_DrawText(gold, 220, 570); 
+    CP_Font_DrawText(use, 220, 630);
     CP_Vector imageloc;
-    imageloc = CP_Vector_Set(1000.0f, 500.0f);
+    imageloc = CP_Vector_Set(1100.0f, 500.0f);
 
     if (characterSelectedPlayer1 == 1) {
-        CP_Image_Draw(flee, imageloc.x, imageloc.y, 450, 450, 255);
+        CP_Image_Draw(flee, imageloc.x, imageloc.y, 350, 350, 255);
     }
     else if (characterSelectedPlayer1 == 2) {
-        CP_Image_Draw(labu, imageloc.x, imageloc.y, 450, 450, 255);
+        CP_Image_Draw(labu, imageloc.x, imageloc.y, 350, 350, 255);
     }
     else if (characterSelectedPlayer1 == 3) {
-        CP_Image_Draw(cube, imageloc.x, imageloc.y, 450, 450, 255);
+        CP_Image_Draw(cube, imageloc.x, imageloc.y, 350, 350, 255);
     }
     else if (characterSelectedPlayer1 == 4) {
-        CP_Image_Draw(racoon, imageloc.x, imageloc.y, 450, 450, 255);
+        CP_Image_Draw(racoon, imageloc.x, imageloc.y, 350, 350, 255);
     }
     else if (characterSelectedPlayer1 == 5) {
-        CP_Image_Draw(honey, imageloc.x, imageloc.y, 450, 450, 255);
+        CP_Image_Draw(honey, imageloc.x, imageloc.y, 350, 350, 255);
     }
 
 
