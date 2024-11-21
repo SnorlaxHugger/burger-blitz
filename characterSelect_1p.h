@@ -9,6 +9,7 @@ void Character1_Exit(void);
 
 extern int characterSelectedPlayer1; // Declare as extern
 extern int characterSelectedPlayer2; // Declare as extern
+extern int PlayerSelectedMode;
 
 // Other declarations...
 

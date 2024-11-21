@@ -5,6 +5,7 @@
 #include "utils.h"
 #include "characterSelect_1p.h"
 #include "characterSelect_2p.h"
+#include "solo.h"
 
 
 CP_Font myFont;
@@ -64,9 +65,15 @@ void Countdown_Update(void)
         //}
 
 
-        if (countdown == -1) {
-            CP_Sound_StopGroup(CP_SOUND_GROUP_3);
-            CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+        if (countdown == -1 ) {
+            if (PlayerSelectedMode == 1) {
+                CP_Sound_StopGroup(CP_SOUND_GROUP_3);
+                CP_Engine_SetNextGameState(Solo_Init, Solo_Update, Solo_Exit);
+            }
+            else {
+                CP_Sound_StopGroup(CP_SOUND_GROUP_3);
+                CP_Engine_SetNextGameState(Game_Init, Game_Update, Game_Exit);
+            }
         }
 
     }

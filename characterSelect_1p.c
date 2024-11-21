@@ -2,6 +2,7 @@
 #include "solo.h"
 #include "utils.h"
 #include "characterSelect_1p.h"
+#include "countdown.h"
 
 CP_Font myFont;
 CP_Image MrFlee;
@@ -33,6 +34,7 @@ int selectedPlayer1;
 int selectedPlayer2;
 int characterSelectedPlayer1;
 int characterSelectedPlayer2;
+int PlayerSelectedMode;
 CP_Sound backgroundMusic;
 
 enum Character_Player {
@@ -68,6 +70,7 @@ void Character1_Init(void)
     selectedPlayer1 = NotSelected;
     selectedPlayer2 = NotSelected;
     backgroundMusic = CP_Sound_Load("./Assets/Fuzzy_Burger_Place.mp3");
+    PlayerSelectedMode = 1;
 
 }
 
@@ -259,7 +262,7 @@ void Character1_Update(void)
         if (characterSelectedPlayer1 == HoneyBear5) CP_Image_Draw(Player1, 1510, 760, 100, 100, 255);
 
         if (selectedPlayer1 == Selected) {
-            CP_Engine_SetNextGameState(Solo_Init, Solo_Update, Solo_Exit);
+            CP_Engine_SetNextGameState(Countdown_Init, Countdown_Update, Countdown_Exit);
         }
     }
 }

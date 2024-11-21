@@ -45,8 +45,7 @@ bool player2cubeA = false;
 
 bool player1eat = false; // sprite for burger eaten
 bool player2eat = false;
-
-bool songPlayed = false;
+bool songPlayed;
 
 int HungryCubeAbility = 0;
 
@@ -117,6 +116,7 @@ void Game_Init(void)
 	sparkles = CP_Image_Load("./Assets/sparkles.png");
 
 	GameMusic = CP_Sound_Load("./Assets/possibleMusic.mp3");
+	songPlayed = false;
 
 
 	initBurgers();

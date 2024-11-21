@@ -35,6 +35,7 @@ int selectedPlayer2;
 int characterSelectedPlayer1;
 int characterSelectedPlayer2;
 CP_Sound backgroundMusic;
+int PlayerSelectedMode;
 
 enum Character_Player {
     MrFlee1 = 1,
@@ -69,6 +70,7 @@ void Character2_Init(void)
     selectedPlayer1 = NotSelected;
     selectedPlayer2 = NotSelected;
     backgroundMusic = CP_Sound_Load("./Assets/Fuzzy_Burger_Place.mp3");
+    PlayerSelectedMode = 2;
 
 }
 
