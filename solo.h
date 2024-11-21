@@ -11,4 +11,6 @@ extern int regScore;
 extern int rotScore;
 extern int goldScore;
 extern int aScore;
-extern float telapsed;
+extern int mins;
+extern int secs;
+extern int ms;

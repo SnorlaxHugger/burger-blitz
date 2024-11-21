@@ -9,6 +9,7 @@
 #include <math.h>
 #include <stdio.h>
 #include"shared.h"
+#include"stats.h"
 
 
 CP_Image flee, labu, cube, racoon, honey;
@@ -60,9 +61,9 @@ const float immobilizationDuration = 2.0f;
 const float abilityDuration = 5.0f;
 const float abilityDuration2 = 2.0f;
 const float eatduration = 0.5f;
-int regScore1, rotScore1, goldScore1, aScore1;
-int regScore2, rotScore2, goldScore2, aScore2;
-int mins, secs, ms;
+int Tscore1, regScore1, rotScore1, goldScore1, aScore1;
+int Tscore2, regScore2, rotScore2, goldScore2, aScore2;
+float time;
 float player1Speed;
 float player2Speed;
 
@@ -91,9 +92,7 @@ void Game_Init(void)
 	aScore2 = 0;
 	player1Speed = pSpeed;
 	player2Speed = pSpeed;
-	mins = 0;
-	secs = 0;
-	ms = 0;
+	time = 0.0f;
 
 	//colours
 	blue = CP_Color_Create(0, 100, 255, 160); //11, 0, 195, 180
@@ -155,6 +154,8 @@ void Game_Update(void)
 
 	//speed and time things
 	float telapsed = CP_System_GetDt();
+	time += CP_System_GetDt();
+	Stats_SetTime(time);
 	hspeed.x += 5.0f * telapsed;  // increase speed as game progresses
 	hspeed.y += 5.0f * telapsed;
 	hbar.x -= hspeed.x * telapsed;
@@ -647,9 +648,8 @@ void Game_Update(void)
 		charges1 = 0;
 		charges2 = 0;
 	}
-	mins = (int)telapsed / 60;
-	secs = (int)telapsed % 60;
-	ms = (int)(telapsed - (int)telapsed * 1000);
+	Tscore1 = regScore1 + goldScore1 - rotScore1;
+	Tscore2 = regScore2 + goldScore2 - rotScore2;
 }
 
 void Game_Exit(void)

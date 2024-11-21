@@ -57,6 +57,9 @@
     <ClCompile Include="..\soloExit.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\stats.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\game.h">
@@ -99,6 +102,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\soloExit.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\stats.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

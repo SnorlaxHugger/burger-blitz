@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include "game.h"
 #include"shared.h"
+#include"stats.h"
 
 
 CP_Image flee, labu, cube, racoon, honey;
@@ -24,8 +25,8 @@ CP_Image background;
 //monochrome for admin stuff
 
 CP_Sound GameMusic;
-int Tscore, regScore, rotScore, goldScore, aScore, charges1;
-float telapsed;
+float time;
+int charges1, regScore, rotScore, goldScore, aScore;;
 
 void Solo_Init(void)
 {
@@ -36,13 +37,12 @@ void Solo_Init(void)
 	bar.y = 0; //mana bar
 	speed.x = 10.0f; //hungerbar decrease speed (for p1) or hspeed
 	speed.y = 10.0f; //player speed
-	Tscore=0;
-	regScore=0;
-	rotScore=0;
-	goldScore=0;
-	aScore=0;
 	charges1 = 0;
-	telapsed = 0.0f;
+	regScore = 0;
+	rotScore = 0;
+	goldScore = 0; 
+	aScore = 0;
+	time = 0.0f;
 
 	//colours
 	blue = CP_Color_Create(0, 100, 255, 160); //11, 0, 195, 180
@@ -104,7 +104,9 @@ void Solo_Update(void)
 
 
 	//speed and time things
-	telapsed = CP_System_GetDt();
+	float telapsed = CP_System_GetDt();
+	time += CP_System_GetDt();
+	Stats_SetTime(time);
 	speed.x += 5.0f * telapsed;  // increase speed as game progresses
 	bar.x -= speed.x * telapsed;
 
@@ -302,12 +304,11 @@ void Solo_Update(void)
 						bar.x = x * 80 / 100;
 					}
 				}
-				regScore+=2;
+				regScore++;
 				player1eat = true;
 				if (bar.y < manabar_width) {
 					bar.y += manawidth;
 					if (bar.y == chargeWidth) {
-						charges1++;
 					}
 				}
 			}
@@ -317,7 +318,7 @@ void Solo_Update(void)
 			}
 			else if (result1 == 1) {
 				speed.x /= 2;
-				goldScore += 5;
+				goldScore++;
 			}
 		}
 	}
@@ -352,7 +353,6 @@ void Solo_Update(void)
 	if (bar.x < 0) {
 		CP_Sound_StopGroup(CP_SOUND_GROUP_4);
 		CP_Engine_SetNextGameState(soloExit_Init, soloExit_Update, soloExit_Exit);
-		charges1 = 0;
 	}
 
 	//dont touch
@@ -361,7 +361,7 @@ void Solo_Update(void)
 		CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit); //go back to main menu
 		charges1 = 0;
 	}
-	Tscore = regScore + goldScore - rotScore;
+
 }
 
 void Solo_Exit(void)
