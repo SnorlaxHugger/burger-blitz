@@ -55,15 +55,15 @@ void Stats_Init(void) {
 
 
     sprintf_s(scoreText1, sizeof(scoreText1), "%d", Tscore1);
-    sprintf_s(scoreText1b, sizeof(scoreText1b), "%d", regScore1 / 2);
+    sprintf_s(scoreText1b, sizeof(scoreText1b), "%d", regScore1);
     sprintf_s(scoreText1c, sizeof(scoreText1c), "%d", rotScore1);
-    sprintf_s(scoreText1d, sizeof(scoreText1d), "%d", goldScore1 / 5);
+    sprintf_s(scoreText1d, sizeof(scoreText1d), "%d", goldScore1);
     sprintf_s(scoreText1e, sizeof(scoreText1e), "%d", aScore1);
 
     sprintf_s(scoreText2, sizeof(scoreText2), "%d", Tscore2);
-    sprintf_s(scoreText2b, sizeof(scoreText2b), "%d", regScore2 / 2);
+    sprintf_s(scoreText2b, sizeof(scoreText2b), "%d", regScore2);
     sprintf_s(scoreText2c, sizeof(scoreText2c), "%d", rotScore2);
-    sprintf_s(scoreText2d, sizeof(scoreText2d), "%d", goldScore2 / 5);
+    sprintf_s(scoreText2d, sizeof(scoreText2d), "%d", goldScore2);
     sprintf_s(scoreText2e, sizeof(scoreText2e), "%d", aScore2);
 
     sprintf_s(scoreText3, sizeof(scoreText3), "Total Score:");

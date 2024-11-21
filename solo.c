@@ -98,7 +98,7 @@ void Solo_Update(void)
 	float y = (float)CP_System_GetWindowHeight();
 	CP_Image_Draw(background, x / 2, y / 2, 1600.0f, 900.0f, 100);
 	CP_Graphics_ClearBackground(CP_Color_Create(255, 255, 255, 50));
-	float manabar_width = x*38/50;
+	float manabar_width = x*8/10;
 	float chargeWidth = manabar_width / 6; //players can hold up to 6 charges
 	float manawidth = chargeWidth / 5; //5 burgers give 1 charge
 
@@ -307,8 +307,8 @@ void Solo_Update(void)
 				regScore++;
 				player1eat = true;
 				if (bar.y < manabar_width) {
-					charges1 = bar.y / chargeWidth;
-					bar.y += manawidth;
+					bar.y = bar.y + manawidth;
+					charges1 = (int)(bar.y / chargeWidth);
 				}
 				else {
 					bar.y = manabar_width;
@@ -342,13 +342,18 @@ void Solo_Update(void)
 		CP_Graphics_DrawRect(x * 5 / 50 + i * chargeWidth, y * 2 / 20, chargeWidth, y / 40);
 	}
 	CP_Settings_Fill(blue); //dynamic
-	CP_Graphics_DrawRect(x * 5 / 50, y*2 / 20, bar.y, y / 40);
+	CP_Graphics_DrawRect(x * 5 / 50, y*2 / 20, bar.y-manawidth, y / 40);
 
 	//ability use things
 	if (CP_Input_KeyTriggered(KEY_E) && charges1 > 0) {
 		charges1--; // Use up one mana section
 		bar.y -= chargeWidth;
 		aScore++;
+	}
+
+	//mana maintenence
+	if (bar.y < 0.1f) {
+		bar.y = 0.0f;
 	}
 
 	//game ending condition
