@@ -13,6 +13,7 @@ float textSize;
 CP_Image mainmenu = NULL;
 CP_Sound backgroundMusic;
 CP_Sound hoverSound;
+int soundon = 0;
 
 void Main_Menu_Init(void)
 {
@@ -23,8 +24,10 @@ void Main_Menu_Init(void)
     mainmenu = CP_Image_Load("./Assets/logo-removebg-preview.png");
     backgroundMusic = CP_Sound_Load("./Assets/Fuzzy_Burger_Place.mp3");
     hoverSound = CP_Sound_Load("Assets/Bite.mp3");
-    CP_Sound_PlayAdvanced(backgroundMusic, 0.5f, 1.0f, TRUE, CP_SOUND_GROUP_2);
-
+    if (soundon==0)
+    {
+        CP_Sound_PlayAdvanced(backgroundMusic, 0.5f, 1.0f, TRUE, CP_SOUND_GROUP_2);
+    }
 }
 
 void Main_Menu_Update(void)
@@ -80,6 +83,7 @@ void Main_Menu_Update(void)
         if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT)) {
             CP_Sound_Play(hoverSound);
             CP_Engine_SetNextGameState(Mode_Init, Mode_Update, Mode_Exit);
+            soundon = 0;
         }
     }
 
@@ -102,6 +106,7 @@ void Main_Menu_Update(void)
         if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT)) {
             CP_Sound_Play(hoverSound);
             CP_Engine_SetNextGameState(HowToPlayGamePlay_Init, HowToPlayGamePlay_Update, HowToPlayGamePlay_Exit);
+            soundon = 1;
         }
     }
 }

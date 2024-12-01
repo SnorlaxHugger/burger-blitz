@@ -137,6 +137,7 @@ void End_Update(void)
         {
             CP_Sound_Play(hoverSound);
             CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
+            
         }
         else if (IsCircleClicked(replay.x, replay.y, 150, mouseX, mouseY))
         {
