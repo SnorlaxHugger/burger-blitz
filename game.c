@@ -627,13 +627,6 @@ void Game_Update(void)
 		charges2 = 0;
 	}
 
-	//dont touch
-	if (CP_Input_KeyDown(KEY_Q)) // allows a key to be an input 
-	{
-		CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit); //go back to main menu
-		charges1 = 0;
-		charges2 = 0;
-	}
 	Tscore1 = rotScore1 * 2 + regScore1 - goldScore1 * 5;
 	Tscore2 = rotScore2 * 2 + regScore2 - goldScore2 * 5;
 }

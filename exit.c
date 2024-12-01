@@ -12,6 +12,7 @@ float textSize;
 CP_Image flee, labu, cube, racoon, honey;
 CP_Image end, background, replayimage, home;
 CP_Vector hbar;
+CP_Sound hoverSound;
 
 void End_Init(void)
 {
@@ -28,6 +29,7 @@ void End_Init(void)
     cube = CP_Image_Load("Assets/HungryCube.png");
     racoon = CP_Image_Load("Assets/Racoon.png");
     honey = CP_Image_Load("Assets/HoneyBear.png");
+    hoverSound = CP_Sound_Load("Assets/Bite.mp3");
 }
 
 void End_Update(void)
@@ -133,14 +135,17 @@ void End_Update(void)
 
         if (IsCircleClicked(mainmenu.x, mainmenu.y, 150, mouseX, mouseY))
         {
+            CP_Sound_Play(hoverSound);
             CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
         }
         else if (IsCircleClicked(replay.x, replay.y, 150, mouseX, mouseY))
         {
+            CP_Sound_Play(hoverSound);
             CP_Engine_SetNextGameState(Countdown_Init, Countdown_Update, Countdown_Exit);
         }
         else if (IsAreaClicked(stats.x, stats.y, 350.0f, 150.0f, mouseX, mouseY))
         {
+            CP_Sound_Play(hoverSound);
             CP_Engine_SetNextGameState(Stats_Init, Stats_Update, Stats_Exit);
         }
     }
