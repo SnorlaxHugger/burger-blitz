@@ -52,7 +52,7 @@ void Main_Menu_Update(void)
     CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
     CP_Graphics_DrawRectAdvanced(playposition.x, playposition.y, 450.0f, 90.0f, 0.0f, 20.0f);
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-    CP_Font_DrawText("Play", playposition.x - 50, playposition.y + 20);
+    CP_Font_DrawText("Start Game", playposition.x-130, playposition.y + 20);
 
     howtoplayposition = CP_Vector_Set(800.0f, 530.0f);
     CP_Settings_RectMode(CP_POSITION_CENTER);
@@ -68,7 +68,7 @@ void Main_Menu_Update(void)
     CP_Settings_Stroke(CP_Color_Create(0, 0, 0, 255));
     CP_Graphics_DrawRectAdvanced(exitposition.x, exitposition.y, 450.0f, 90.0f, 0.0f, 20.0f);
     CP_Settings_Fill(CP_Color_Create(0, 0, 0, 255));
-    CP_Font_DrawText("Exit", exitposition.x - 50, exitposition.y + 20);
+    CP_Font_DrawText("Quit Game", exitposition.x-130, exitposition.y + 20);
 
 
     float mouseX = CP_Input_GetMouseX();

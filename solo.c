@@ -362,14 +362,6 @@ void Solo_Update(void)
 		CP_Engine_SetNextGameState(soloExit_Init, soloExit_Update, soloExit_Exit);
 		charges1 = 0;
 	}
-
-	//dont touch
-	if (CP_Input_KeyDown(KEY_Q)) // allows a key to be an input 
-	{
-		CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit); //go back to main menu
-		charges1 = 0;
-	}
-
 }
 
 void Solo_Exit(void)
