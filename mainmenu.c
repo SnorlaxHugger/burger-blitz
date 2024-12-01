@@ -79,7 +79,7 @@ void Main_Menu_Update(void)
     {
         CP_Settings_Stroke(CP_Color_Create(218, 59, 190, 255)); //hover
         CP_Settings_Fill(CP_Color_Create(0, 0, 0, 0));
-        CP_Graphics_DrawRectAdvanced(playposition.x, playposition.y, 450.0f, 90.0f, 0.0f, 20.0f);
+        CP_Graphics_DrawRectAdvanced(playposition.x, playposition.y, 440.0f, 80.0f, 0.0f, 20.0f);
         if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT)) {
             CP_Sound_Play(hoverSound);
             CP_Engine_SetNextGameState(Mode_Init, Mode_Update, Mode_Exit);
@@ -91,7 +91,7 @@ void Main_Menu_Update(void)
     {
         CP_Settings_Stroke(CP_Color_Create(218, 59, 190, 255)); //hover
         CP_Settings_Fill(CP_Color_Create(0, 0, 0, 0));
-        CP_Graphics_DrawRectAdvanced(exitposition.x, exitposition.y, 450.0f, 90.0f, 0.0f, 20.0f);
+        CP_Graphics_DrawRectAdvanced(exitposition.x, exitposition.y, 440.0f, 80.0f, 0.0f, 20.0f);
         if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT)) {
             CP_Sound_Play(hoverSound);
             CP_Engine_Terminate();
@@ -102,7 +102,7 @@ void Main_Menu_Update(void)
     {
         CP_Settings_Stroke(CP_Color_Create(218, 59, 190, 255)); //hover
         CP_Settings_Fill(CP_Color_Create(0, 0, 0, 0));
-        CP_Graphics_DrawRectAdvanced(howtoplayposition.x, howtoplayposition.y, 450.0f, 90.0f, 0.0f, 20.0f);
+        CP_Graphics_DrawRectAdvanced(howtoplayposition.x, howtoplayposition.y, 440.0f, 80.0f, 0.0f, 20.0f);
         if (CP_Input_MouseReleased(MOUSE_BUTTON_LEFT)) {
             CP_Sound_Play(hoverSound);
             CP_Engine_SetNextGameState(HowToPlayGamePlay_Init, HowToPlayGamePlay_Update, HowToPlayGamePlay_Exit);
