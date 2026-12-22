@@ -11,8 +11,8 @@ Eat burgers to keep your hunger bar from running out. Golden burgers give you bu
 rotten ones hit you with debuffs. Fill your mana bar and you can use your character's
 special ability, like the Racoon's 4-second stun on the other player.
 
-![Gameplay](screenshot-gameplay.png)
-![Character select](screenshot-characters.png)
+![Gameplay](Burger-Blitz.png)
+![Character select](Burger-Blitz2.png)
 
 ## My part
 I was the top contributor (44 of 102 commits), mostly on the core gameplay code.
